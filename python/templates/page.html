@@ -1,0 +1,77 @@
+{% macro buttons(actions) %}
+  {% for a in actions %}
+  <form method="post" action="{{ a.url }}" hx-post="{{ a.url }}" hx-target="main" hx-swap="innerHTML">
+    {% if a.confirm %}
+    <button type="button" data-ask>{{ a.label }}</button>
+    <span class="confirm" hidden>{{ a.label }}? <button type="submit">Confirm</button> <button type="button" data-back>Back</button></span>
+    {% else %}
+    <button type="submit">{{ a.label }}</button>
+    {% endif %}
+  </form>
+  {% endfor %}
+{% endmacro %}
+{% macro main() %}
+  <h1>{{ model.title }}</h1>
+  {% if message %}<p class="msg{{ ' error' if error }}" role="{{ 'alert' if error else 'status' }}">{{ message }}</p>{% endif %}
+  {% for b in model.blocks %}
+    {% if b.t == 'text' %}<p>{{ b.text }}</p>
+    {% elif b.t == 'stat' %}<p><strong>{{ b.label }}: {{ b.value }}</strong></p>
+    {% elif b.t == 'links' %}<p>{% for l in b.links %}<a href="{{ l.href }}">{{ l.label }}</a> {% endfor %}</p>
+    {% elif b.t == 'details' %}<section><dl>{% for k, v in b['items'] %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}</dl></section>
+    {% elif b.t == 'actions' %}<div>{{ buttons(b.actions) }}</div>
+    {% elif b.t == 'table' %}
+      <section><table><caption><h2>{{ b.caption }}</h2></caption>
+        <thead><tr>{% for c in b.columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+        <tbody>
+        {% for r in b.rows %}
+          <tr><td>{{ r.id }}</td>
+          {% for c in r.cells %}<td>{% if loop.first and r.href %}<a href="{{ r.href }}">{{ c }}</a>{% else %}{{ c }}{% endif %}</td>{% endfor %}
+          {% if b.columns[-1] == 'Actions' %}<td>{{ buttons(r.actions) }}</td>{% endif %}</tr>
+        {% else %}<tr><td colspan="{{ b.columns|length }}">No records.</td></tr>{% endfor %}
+        </tbody></table></section>
+    {% elif b.t == 'form' %}
+      <section><h2>{{ b.heading }}</h2>
+      <form method="post" action="{{ b.url }}" novalidate {% if user %}hx-post="{{ b.url }}" hx-target="main" hx-swap="innerHTML"{% endif %}>
+        {% set form_no = loop.index %}
+        {% for f in b.fields %}
+        {% set fid = 'f' ~ form_no ~ '-' ~ f.name %}
+        <div class="field"><label for="{{ fid }}">{{ f.label }}</label>
+          {% if f.type == 'select' %}<select id="{{ fid }}" name="{{ f.name }}">{% for o in f.options %}<option value="{{ o.value }}">{{ o.label }}</option>{% endfor %}</select>
+          {% elif f.type == 'textarea' %}<textarea id="{{ fid }}" name="{{ f.name }}">{{ f.value }}</textarea>
+          {% else %}<input id="{{ fid }}" type="{{ f.type }}" name="{{ f.name }}" value="{{ f.value }}">{% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit">{{ b.submit }}</button>
+      </form></section>
+    {% endif %}
+  {% endfor %}
+{% endmacro %}
+{% if partial %}
+<title>{{ model.title }} - FlowBed</title>
+{{ main() }}
+{% else %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ model.title }} - FlowBed</title>
+<link rel="icon" href="data:,">
+<style>{{ css|safe }}</style>
+<script src="/static/htmx.min.js"></script>
+</head>
+<body>
+<header><strong>FlowBed</strong>
+  {% for n in nav %}<a href="{{ n.href }}">{{ n.label }}</a>{% endfor %}
+  {% if user %}<form method="post" action="/logout"><span>{{ user.name }}</span><button type="submit">Log out</button></form>{% endif %}
+</header>
+<main>{{ main() }}</main>
+<script>
+document.addEventListener('click', function (e) {
+  var ask = e.target.closest('[data-ask]'), back = e.target.closest('[data-back]');
+  if (ask) { ask.hidden = true; ask.nextElementSibling.hidden = false; }
+  if (back) { var box = back.parentElement; box.hidden = true; box.previousElementSibling.hidden = false; }
+});
+</script>
+</body>
+</html>
+{% endif %}

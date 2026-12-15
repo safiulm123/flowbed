@@ -1,0 +1,11 @@
+{
+  "name": "flowbed",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "selfcheck": "node conformance/selfcheck.js",
+    "parity": "node conformance/parity.js",
+    "score": "node score/score.js",
+    "reset": "./run.sh all --reset"
+  }
+}

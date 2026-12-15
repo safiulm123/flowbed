@@ -1,0 +1,696 @@
+{
+ "password": "Flowbed!2026",
+ "tables": {
+  "users": [
+   {
+    "id": 1,
+    "name": "Ada",
+    "email": "ada@flowbed.test",
+    "password": "Flowbed!2026",
+    "role": "admin",
+    "manager_id": null,
+    "active": 1
+   },
+   {
+    "id": 2,
+    "name": "Hana",
+    "email": "hana@flowbed.test",
+    "password": "Flowbed!2026",
+    "role": "hr",
+    "manager_id": 1,
+    "active": 1
+   },
+   {
+    "id": 3,
+    "name": "Max",
+    "email": "max@flowbed.test",
+    "password": "Flowbed!2026",
+    "role": "manager",
+    "manager_id": 1,
+    "active": 1
+   },
+   {
+    "id": 4,
+    "name": "Mia",
+    "email": "mia@flowbed.test",
+    "password": "Flowbed!2026",
+    "role": "manager",
+    "manager_id": 1,
+    "active": 1
+   },
+   {
+    "id": 5,
+    "name": "Eli",
+    "email": "eli@flowbed.test",
+    "password": "Flowbed!2026",
+    "role": "employee",
+    "manager_id": 3,
+    "active": 1
+   },
+   {
+    "id": 6,
+    "name": "Eva",
+    "email": "eva@flowbed.test",
+    "password": "Flowbed!2026",
+    "role": "employee",
+    "manager_id": 3,
+    "active": 1
+   },
+   {
+    "id": 7,
+    "name": "Ed",
+    "email": "ed@flowbed.test",
+    "password": "Flowbed!2026",
+    "role": "employee",
+    "manager_id": 4,
+    "active": 1
+   },
+   {
+    "id": 8,
+    "name": "Fay",
+    "email": "fay@flowbed.test",
+    "password": "Flowbed!2026",
+    "role": "finance",
+    "manager_id": 1,
+    "active": 1
+   },
+   {
+    "id": 9,
+    "name": "Alan",
+    "email": "alan@flowbed.test",
+    "password": "Flowbed!2026",
+    "role": "agent",
+    "manager_id": 1,
+    "active": 1
+   },
+   {
+    "id": 10,
+    "name": "Cora",
+    "email": "cora@flowbed.test",
+    "password": "Flowbed!2026",
+    "role": "customer",
+    "manager_id": null,
+    "active": 1
+   },
+   {
+    "id": 11,
+    "name": "Cal",
+    "email": "cal@flowbed.test",
+    "password": "Flowbed!2026",
+    "role": "customer",
+    "manager_id": null,
+    "active": 1
+   },
+   {
+    "id": 12,
+    "name": "Aud",
+    "email": "aud@flowbed.test",
+    "password": "Flowbed!2026",
+    "role": "auditor",
+    "manager_id": null,
+    "active": 1
+   }
+  ],
+  "balances": [
+   {
+    "id": 1,
+    "user_id": 1,
+    "annual": 20,
+    "sick": 10,
+    "reimbursed_cents": 0
+   },
+   {
+    "id": 2,
+    "user_id": 2,
+    "annual": 20,
+    "sick": 10,
+    "reimbursed_cents": 0
+   },
+   {
+    "id": 3,
+    "user_id": 3,
+    "annual": 20,
+    "sick": 10,
+    "reimbursed_cents": 0
+   },
+   {
+    "id": 4,
+    "user_id": 4,
+    "annual": 20,
+    "sick": 10,
+    "reimbursed_cents": 0
+   },
+   {
+    "id": 5,
+    "user_id": 5,
+    "annual": 20,
+    "sick": 8,
+    "reimbursed_cents": 2500
+   },
+   {
+    "id": 6,
+    "user_id": 6,
+    "annual": 15,
+    "sick": 10,
+    "reimbursed_cents": 0
+   },
+   {
+    "id": 7,
+    "user_id": 7,
+    "annual": 20,
+    "sick": 10,
+    "reimbursed_cents": 0
+   },
+   {
+    "id": 8,
+    "user_id": 8,
+    "annual": 20,
+    "sick": 10,
+    "reimbursed_cents": 0
+   },
+   {
+    "id": 9,
+    "user_id": 9,
+    "annual": 20,
+    "sick": 10,
+    "reimbursed_cents": 0
+   }
+  ],
+  "leave_requests": [
+   {
+    "id": 1,
+    "user_id": 5,
+    "type": "Annual",
+    "start_date": "2026-02-02",
+    "end_date": "2026-02-04",
+    "days": 3,
+    "deducted_days": 0,
+    "reason": "Family visit",
+    "status": "Requested",
+    "decided_by": null,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 2,
+    "user_id": 6,
+    "type": "Annual",
+    "start_date": "2026-02-02",
+    "end_date": "2026-02-04",
+    "days": 3,
+    "deducted_days": 0,
+    "reason": "Family visit",
+    "status": "Requested",
+    "decided_by": null,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 3,
+    "user_id": 7,
+    "type": "Annual",
+    "start_date": "2026-02-02",
+    "end_date": "2026-02-04",
+    "days": 3,
+    "deducted_days": 0,
+    "reason": "Family visit",
+    "status": "Requested",
+    "decided_by": null,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 4,
+    "user_id": 5,
+    "type": "Sick",
+    "start_date": "2026-01-05",
+    "end_date": "2026-01-06",
+    "days": 2,
+    "deducted_days": 2,
+    "reason": "Flu",
+    "status": "Approved",
+    "decided_by": 3,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 5,
+    "user_id": 6,
+    "type": "Annual",
+    "start_date": "2026-03-09",
+    "end_date": "2026-03-13",
+    "days": 5,
+    "deducted_days": 5,
+    "reason": "Holiday",
+    "status": "Approved",
+    "decided_by": 3,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 6,
+    "user_id": 3,
+    "type": "Annual",
+    "start_date": "2026-04-06",
+    "end_date": "2026-04-07",
+    "days": 2,
+    "deducted_days": 0,
+    "reason": "Family visit",
+    "status": "Requested",
+    "decided_by": null,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 7,
+    "user_id": 7,
+    "type": "Unpaid",
+    "start_date": "2026-03-02",
+    "end_date": "2026-03-03",
+    "days": 2,
+    "deducted_days": 0,
+    "reason": "Moving house",
+    "status": "Requested",
+    "decided_by": null,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 8,
+    "user_id": 4,
+    "type": "Annual",
+    "start_date": "2026-04-06",
+    "end_date": "2026-04-07",
+    "days": 2,
+    "deducted_days": 0,
+    "reason": "Family visit",
+    "status": "Requested",
+    "decided_by": null,
+    "created_at": "2026-01-05T09:00:00Z"
+   }
+  ],
+  "purchase_orders": [
+   {
+    "id": 1,
+    "user_id": 5,
+    "title": "Office chairs",
+    "total_cents": 60000,
+    "status": "Submitted",
+    "manager_approved_by": null,
+    "finance_approved_by": null,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 2,
+    "user_id": 6,
+    "title": "Office chairs",
+    "total_cents": 150000,
+    "status": "Submitted",
+    "manager_approved_by": null,
+    "finance_approved_by": null,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 3,
+    "user_id": 7,
+    "title": "Office chairs",
+    "total_cents": 60000,
+    "status": "Submitted",
+    "manager_approved_by": null,
+    "finance_approved_by": null,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 4,
+    "user_id": 5,
+    "title": "Laptops",
+    "total_cents": 180000,
+    "status": "Awaiting finance",
+    "manager_approved_by": 3,
+    "finance_approved_by": null,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 5,
+    "user_id": 6,
+    "title": "Monitors",
+    "total_cents": 60000,
+    "status": "Approved",
+    "manager_approved_by": 3,
+    "finance_approved_by": null,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 6,
+    "user_id": 7,
+    "title": "Monitors",
+    "total_cents": 120000,
+    "status": "Approved",
+    "manager_approved_by": 4,
+    "finance_approved_by": 8,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 7,
+    "user_id": 3,
+    "title": "Team desks",
+    "total_cents": 150000,
+    "status": "Submitted",
+    "manager_approved_by": null,
+    "finance_approved_by": null,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 8,
+    "user_id": 6,
+    "title": "Headsets",
+    "total_cents": 50000,
+    "status": "Received",
+    "manager_approved_by": 3,
+    "finance_approved_by": null,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 9,
+    "user_id": 7,
+    "title": "Keyboards",
+    "total_cents": 20000,
+    "status": "Paid",
+    "manager_approved_by": 4,
+    "finance_approved_by": null,
+    "created_at": "2026-01-05T09:00:00Z"
+   }
+  ],
+  "po_lines": [
+   {
+    "id": 1,
+    "po_id": 1,
+    "item": "Office chairs",
+    "qty": 4,
+    "price_cents": 15000,
+    "received_qty": 0
+   },
+   {
+    "id": 2,
+    "po_id": 2,
+    "item": "Office chairs",
+    "qty": 10,
+    "price_cents": 15000,
+    "received_qty": 0
+   },
+   {
+    "id": 3,
+    "po_id": 3,
+    "item": "Office chairs",
+    "qty": 4,
+    "price_cents": 15000,
+    "received_qty": 0
+   },
+   {
+    "id": 4,
+    "po_id": 4,
+    "item": "Laptops",
+    "qty": 2,
+    "price_cents": 90000,
+    "received_qty": 0
+   },
+   {
+    "id": 5,
+    "po_id": 5,
+    "item": "Monitors",
+    "qty": 3,
+    "price_cents": 20000,
+    "received_qty": 0
+   },
+   {
+    "id": 6,
+    "po_id": 6,
+    "item": "Monitors",
+    "qty": 6,
+    "price_cents": 20000,
+    "received_qty": 0
+   },
+   {
+    "id": 7,
+    "po_id": 7,
+    "item": "Team desks",
+    "qty": 5,
+    "price_cents": 30000,
+    "received_qty": 0
+   },
+   {
+    "id": 8,
+    "po_id": 8,
+    "item": "Headsets",
+    "qty": 10,
+    "price_cents": 5000,
+    "received_qty": 10
+   },
+   {
+    "id": 9,
+    "po_id": 9,
+    "item": "Keyboards",
+    "qty": 5,
+    "price_cents": 4000,
+    "received_qty": 5
+   }
+  ],
+  "invoices": [
+   {
+    "id": 1,
+    "po_id": 8,
+    "amount_cents": 50000,
+    "status": "Recorded",
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 2,
+    "po_id": 9,
+    "amount_cents": 20000,
+    "status": "Paid",
+    "created_at": "2026-01-05T09:00:00Z"
+   }
+  ],
+  "payments": [
+   {
+    "id": 1,
+    "kind": "po",
+    "ref_id": 9,
+    "amount_cents": 20000,
+    "paid_by": 8,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 2,
+    "kind": "expense",
+    "ref_id": 7,
+    "amount_cents": 2500,
+    "paid_by": 8,
+    "created_at": "2026-01-05T09:00:00Z"
+   }
+  ],
+  "expense_claims": [
+   {
+    "id": 1,
+    "user_id": 5,
+    "category": "Travel",
+    "amount_cents": 12050,
+    "expense_date": "2026-01-08",
+    "description": "Taxi to client",
+    "status": "Submitted",
+    "decided_by": null,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 2,
+    "user_id": 6,
+    "category": "Travel",
+    "amount_cents": 12050,
+    "expense_date": "2026-01-08",
+    "description": "Taxi to client",
+    "status": "Submitted",
+    "decided_by": null,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 3,
+    "user_id": 7,
+    "category": "Travel",
+    "amount_cents": 12050,
+    "expense_date": "2026-01-08",
+    "description": "Taxi to client",
+    "status": "Submitted",
+    "decided_by": null,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 4,
+    "user_id": 5,
+    "category": "Meals",
+    "amount_cents": 4275,
+    "expense_date": "2026-01-09",
+    "description": "Team lunch",
+    "status": "Approved",
+    "decided_by": 3,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 5,
+    "user_id": 6,
+    "category": "Meals",
+    "amount_cents": 4275,
+    "expense_date": "2026-01-09",
+    "description": "Team lunch",
+    "status": "Approved",
+    "decided_by": 3,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 6,
+    "user_id": 7,
+    "category": "Other",
+    "amount_cents": 3000,
+    "expense_date": "2026-01-09",
+    "description": "Desk lamp",
+    "status": "Rejected",
+    "decided_by": 4,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 7,
+    "user_id": 5,
+    "category": "Other",
+    "amount_cents": 2500,
+    "expense_date": "2026-01-06",
+    "description": "Desk lamp",
+    "status": "Paid",
+    "decided_by": 3,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 8,
+    "user_id": 3,
+    "category": "Travel",
+    "amount_cents": 8000,
+    "expense_date": "2026-01-08",
+    "description": "Taxi to client",
+    "status": "Submitted",
+    "decided_by": null,
+    "created_at": "2026-01-05T09:00:00Z"
+   }
+  ],
+  "tickets": [
+   {
+    "id": 1,
+    "customer_id": 10,
+    "assignee_id": null,
+    "subject": "Cannot log in to portal",
+    "description": "Cannot log in to portal. Please help.",
+    "priority": "High",
+    "escalated": 0,
+    "status": "Open",
+    "resolved_at": null,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 2,
+    "customer_id": 11,
+    "assignee_id": null,
+    "subject": "Cannot log in to portal",
+    "description": "Cannot log in to portal. Please help.",
+    "priority": "Normal",
+    "escalated": 0,
+    "status": "Open",
+    "resolved_at": null,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 3,
+    "customer_id": 10,
+    "assignee_id": 9,
+    "subject": "Invoice is wrong",
+    "description": "Invoice is wrong. Please help.",
+    "priority": "Normal",
+    "escalated": 0,
+    "status": "In Progress",
+    "resolved_at": null,
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 4,
+    "customer_id": 11,
+    "assignee_id": 9,
+    "subject": "Invoice is wrong",
+    "description": "Invoice is wrong. Please help.",
+    "priority": "Normal",
+    "escalated": 0,
+    "status": "Resolved",
+    "resolved_at": "2026-01-12",
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 5,
+    "customer_id": 10,
+    "assignee_id": 9,
+    "subject": "Delivery is late",
+    "description": "Delivery is late. Please help.",
+    "priority": "Low",
+    "escalated": 0,
+    "status": "Resolved",
+    "resolved_at": "2026-01-05",
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 6,
+    "customer_id": 11,
+    "assignee_id": 9,
+    "subject": "Delivery is late",
+    "description": "Delivery is late. Please help.",
+    "priority": "Low",
+    "escalated": 0,
+    "status": "Closed",
+    "resolved_at": "2026-01-05",
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 7,
+    "customer_id": 10,
+    "assignee_id": 9,
+    "subject": "Delivery is late",
+    "description": "Delivery is late. Please help.",
+    "priority": "Normal",
+    "escalated": 0,
+    "status": "Resolved",
+    "resolved_at": "2026-01-12",
+    "created_at": "2026-01-05T09:00:00Z"
+   }
+  ],
+  "ticket_notes": [
+   {
+    "id": 1,
+    "ticket_id": 4,
+    "user_id": 9,
+    "kind": "resolution",
+    "body": "Fixed and confirmed.",
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 2,
+    "ticket_id": 5,
+    "user_id": 9,
+    "kind": "resolution",
+    "body": "Fixed and confirmed.",
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 3,
+    "ticket_id": 6,
+    "user_id": 9,
+    "kind": "resolution",
+    "body": "Fixed and confirmed.",
+    "created_at": "2026-01-05T09:00:00Z"
+   },
+   {
+    "id": 4,
+    "ticket_id": 7,
+    "user_id": 9,
+    "kind": "resolution",
+    "body": "Fixed and confirmed.",
+    "created_at": "2026-01-05T09:00:00Z"
+   }
+  ]
+ }
+}

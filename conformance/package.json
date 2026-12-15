@@ -1,0 +1,11 @@
+{
+  "name": "flowbed-conformance",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "selfcheck": "node selfcheck.js",
+    "parity": "node parity.js",
+    "score": "node ../score/score.js"
+  },
+  "dependencies": { "playwright": "^1.49.0" }
+}

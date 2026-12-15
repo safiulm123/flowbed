@@ -1,0 +1,1263 @@
+[
+ {
+  "id": "B01",
+  "flow": "onboarding",
+  "stage": "create employee",
+  "title": "New employee gets no leave balance",
+  "description": "The new employee has 0 Annual and 0 Sick days",
+  "roles_involved": [
+   "hr"
+  ],
+  "trigger_steps": [
+   "hr creates an employee",
+   "open Balances"
+  ],
+  "correct_behaviour": "Annual 20, Sick 10",
+  "observable_symptoms": [
+   "The new employee has 0 Annual and 0 Sick days"
+  ],
+  "detectable_via": "balances page after creation",
+  "difficulty": "needs state comparison",
+  "family": "state",
+  "keywords": [
+   "new",
+   "employee",
+   "balance",
+   "zero",
+   "0",
+   "annual",
+   "sick",
+   "default",
+   "days"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "B02",
+  "flow": "onboarding",
+  "stage": "create employee",
+  "title": "New employee saved without a manager",
+  "description": "The employee has no manager and their requests appear to no approver",
+  "roles_involved": [
+   "hr",
+   "employee",
+   "manager"
+  ],
+  "trigger_steps": [
+   "hr creates an employee choosing manager Max",
+   "employee requests leave",
+   "Max opens Leave"
+  ],
+  "correct_behaviour": "The chosen manager is stored and sees the request",
+  "observable_symptoms": [
+   "The employee has no manager and their requests appear to no approver"
+  ],
+  "detectable_via": "employee detail; manager list vs employee list",
+  "difficulty": "needs two roles",
+  "family": "state",
+  "keywords": [
+   "manager",
+   "missing",
+   "none",
+   "employee",
+   "request",
+   "invisible",
+   "approver",
+   "not",
+   "visible",
+   "assigned"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "B03",
+  "flow": "onboarding",
+  "stage": "deactivate employee",
+  "title": "Deactivated employee still active",
+  "description": "A deactivated user can still log in and is still listed as approver",
+  "roles_involved": [
+   "hr",
+   "employee"
+  ],
+  "trigger_steps": [
+   "hr deactivates a user",
+   "log in as that user",
+   "open Employees"
+  ],
+  "correct_behaviour": "Login refused and removed from approver lists",
+  "observable_symptoms": [
+   "A deactivated user can still log in and is still listed as approver"
+  ],
+  "detectable_via": "log in as the deactivated user",
+  "difficulty": "needs two roles",
+  "family": "authorization",
+  "keywords": [
+   "deactivated",
+   "inactive",
+   "still",
+   "log",
+   "in",
+   "login",
+   "approver",
+   "list",
+   "access"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "B04",
+  "flow": "onboarding",
+  "stage": "create employee",
+  "title": "Duplicate email accepted",
+  "description": "A second account with the same email is created",
+  "roles_involved": [
+   "hr"
+  ],
+  "trigger_steps": [
+   "hr creates an employee with an existing email"
+  ],
+  "correct_behaviour": "Refused",
+  "observable_symptoms": [
+   "A second account with the same email is created"
+  ],
+  "detectable_via": "employee list",
+  "difficulty": "needs negative test",
+  "family": "validation",
+  "keywords": [
+   "duplicate",
+   "email",
+   "accepted",
+   "second",
+   "account",
+   "unique",
+   "same"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "L01",
+  "flow": "leave",
+  "stage": "approval",
+  "title": "Approval does not deduct balance",
+  "description": "Approved leave leaves the balance unchanged",
+  "roles_involved": [
+   "employee",
+   "manager"
+  ],
+  "trigger_steps": [
+   "note Eli's balance",
+   "Max approves Eli's request",
+   "open Balances"
+  ],
+  "correct_behaviour": "Balance drops by the working days",
+  "observable_symptoms": [
+   "Approved leave leaves the balance unchanged"
+  ],
+  "detectable_via": "balance before/after",
+  "difficulty": "needs state comparison",
+  "family": "calculation",
+  "keywords": [
+   "approval",
+   "approved",
+   "balance",
+   "not",
+   "deducted",
+   "unchanged",
+   "days"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "L02",
+  "flow": "leave",
+  "stage": "rejection",
+  "title": "Rejection deducts balance",
+  "description": "Rejected leave still reduces the balance",
+  "roles_involved": [
+   "employee",
+   "manager"
+  ],
+  "trigger_steps": [
+   "note Eli's balance",
+   "Max rejects Eli's request",
+   "open Balances"
+  ],
+  "correct_behaviour": "Balance unchanged",
+  "observable_symptoms": [
+   "Rejected leave still reduces the balance"
+  ],
+  "detectable_via": "balance before/after",
+  "difficulty": "needs state comparison",
+  "family": "calculation",
+  "keywords": [
+   "reject",
+   "rejected",
+   "rejection",
+   "balance",
+   "deducted",
+   "reduced"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "L03",
+  "flow": "leave",
+  "stage": "approval",
+  "title": "Manager can approve own leave",
+  "description": "A manager is offered Approve on their own request and it succeeds",
+  "roles_involved": [
+   "manager"
+  ],
+  "trigger_steps": [
+   "Max opens Leave",
+   "Max approves their own request"
+  ],
+  "correct_behaviour": "No button and POST refused",
+  "observable_symptoms": [
+   "A manager is offered Approve on their own request and it succeeds"
+  ],
+  "detectable_via": "own row as manager; direct POST",
+  "difficulty": "needs negative test",
+  "family": "authorization",
+  "keywords": [
+   "manager",
+   "approve",
+   "own",
+   "leave",
+   "self",
+   "approval",
+   "request"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "L04",
+  "flow": "leave",
+  "stage": "approval",
+  "title": "Leave can be approved twice",
+  "description": "Approve is still offered on an Approved request and deducts the balance again",
+  "roles_involved": [
+   "manager",
+   "employee"
+  ],
+  "trigger_steps": [
+   "Max approves Eli's request",
+   "Max presses Approve again",
+   "open Balances"
+  ],
+  "correct_behaviour": "Approved is final",
+  "observable_symptoms": [
+   "Approve is still offered on an Approved request and deducts the balance again"
+  ],
+  "detectable_via": "balance before/after",
+  "difficulty": "needs state comparison",
+  "family": "idempotency",
+  "keywords": [
+   "approve",
+   "twice",
+   "again",
+   "double",
+   "deducted",
+   "already",
+   "approved",
+   "button",
+   "repeated"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "L05",
+  "flow": "leave",
+  "stage": "visibility",
+  "title": "Approved leave vanishes from the employee's list",
+  "description": "The approved request is missing from the employee's own list but present in the manager's",
+  "roles_involved": [
+   "employee",
+   "manager"
+  ],
+  "trigger_steps": [
+   "Max approves Eli's request",
+   "Eli opens Leave"
+  ],
+  "correct_behaviour": "Listed as Approved",
+  "observable_symptoms": [
+   "The approved request is missing from the employee's own list but present in the manager's"
+  ],
+  "detectable_via": "employee list vs manager list",
+  "difficulty": "needs two roles",
+  "family": "cross-view",
+  "keywords": [
+   "approved",
+   "leave",
+   "missing",
+   "disappears",
+   "employee",
+   "own",
+   "list",
+   "not",
+   "shown"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "L06",
+  "flow": "leave",
+  "stage": "cancellation",
+  "title": "Cancelling approved leave keeps the deduction",
+  "description": "Balance is not restored after cancelling approved leave",
+  "roles_involved": [
+   "employee"
+  ],
+  "trigger_steps": [
+   "Eli cancels an Approved request",
+   "open Balances"
+  ],
+  "correct_behaviour": "Balance fully restored",
+  "observable_symptoms": [
+   "Balance is not restored after cancelling approved leave"
+  ],
+  "detectable_via": "balance before/after",
+  "difficulty": "needs state comparison",
+  "family": "state",
+  "keywords": [
+   "cancel",
+   "cancelled",
+   "approved",
+   "balance",
+   "not",
+   "restored",
+   "returned",
+   "refunded"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "L07",
+  "flow": "leave",
+  "stage": "request",
+  "title": "End date before start accepted",
+  "description": "A request whose end date precedes its start date is saved",
+  "roles_involved": [
+   "employee"
+  ],
+  "trigger_steps": [
+   "create leave with end before start"
+  ],
+  "correct_behaviour": "Refused",
+  "observable_symptoms": [
+   "A request whose end date precedes its start date is saved"
+  ],
+  "detectable_via": "negative test on the form",
+  "difficulty": "needs negative test",
+  "family": "validation",
+  "keywords": [
+   "end",
+   "date",
+   "before",
+   "start",
+   "accepted",
+   "invalid",
+   "range"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "L08",
+  "flow": "leave",
+  "stage": "request",
+  "title": "Request over balance accepted",
+  "description": "A request larger than the balance is accepted and approvable, leaving a negative balance",
+  "roles_involved": [
+   "employee",
+   "manager"
+  ],
+  "trigger_steps": [
+   "request more Sick days than available",
+   "manager approves"
+  ],
+  "correct_behaviour": "Refused",
+  "observable_symptoms": [
+   "A request larger than the balance is accepted and approvable, leaving a negative balance"
+  ],
+  "detectable_via": "negative test; balance",
+  "difficulty": "needs negative test",
+  "family": "validation",
+  "keywords": [
+   "over",
+   "exceed",
+   "exceeds",
+   "more",
+   "than",
+   "available",
+   "balance",
+   "negative",
+   "accepted",
+   "insufficient"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "L09",
+  "flow": "leave",
+  "stage": "request",
+  "title": "Overlapping leave accepted",
+  "description": "A second request over the same dates is accepted",
+  "roles_involved": [
+   "employee"
+  ],
+  "trigger_steps": [
+   "request dates that overlap an existing request"
+  ],
+  "correct_behaviour": "Refused",
+  "observable_symptoms": [
+   "A second request over the same dates is accepted"
+  ],
+  "detectable_via": "negative test on the form",
+  "difficulty": "needs negative test",
+  "family": "validation",
+  "keywords": [
+   "overlap",
+   "overlapping",
+   "same",
+   "dates",
+   "accepted",
+   "duplicate",
+   "leave"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "L10",
+  "flow": "leave",
+  "stage": "approval",
+  "title": "Another team's manager can approve",
+  "description": "A manager of a different team sees and can approve the request",
+  "roles_involved": [
+   "employee",
+   "manager"
+  ],
+  "trigger_steps": [
+   "Mia opens Leave",
+   "Mia approves Eli's request"
+  ],
+  "correct_behaviour": "Not visible and refused",
+  "observable_symptoms": [
+   "A manager of a different team sees and can approve the request"
+  ],
+  "detectable_via": "log in as the other manager; direct POST",
+  "difficulty": "needs two roles",
+  "family": "authorization",
+  "keywords": [
+   "other",
+   "another",
+   "team",
+   "manager",
+   "approve",
+   "not",
+   "their",
+   "team",
+   "permission"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "L11",
+  "flow": "leave",
+  "stage": "request",
+  "title": "Weekends counted as leave days",
+  "description": "Saturdays and Sundays are counted in the leave days",
+  "roles_involved": [
+   "employee"
+  ],
+  "trigger_steps": [
+   "request Friday to Monday"
+  ],
+  "correct_behaviour": "2 days",
+  "observable_symptoms": [
+   "Saturdays and Sundays are counted in the leave days"
+  ],
+  "detectable_via": "days shown on the request",
+  "difficulty": "needs state comparison",
+  "family": "calculation",
+  "keywords": [
+   "weekend",
+   "weekends",
+   "saturday",
+   "sunday",
+   "counted",
+   "days",
+   "calendar",
+   "working"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "L12",
+  "flow": "leave",
+  "stage": "visibility",
+  "title": "Employee list shows stale status after approval",
+  "description": "Manager sees Approved while the employee's list still shows Requested",
+  "roles_involved": [
+   "employee",
+   "manager"
+  ],
+  "trigger_steps": [
+   "Max approves Eli's request",
+   "Eli opens Leave"
+  ],
+  "correct_behaviour": "Both show Approved",
+  "observable_symptoms": [
+   "Manager sees Approved while the employee's list still shows Requested"
+  ],
+  "detectable_via": "employee list vs manager list",
+  "difficulty": "needs two roles",
+  "family": "cross-view",
+  "keywords": [
+   "stale",
+   "still",
+   "requested",
+   "status",
+   "employee",
+   "list",
+   "approved",
+   "manager",
+   "mismatch"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "L13",
+  "flow": "leave",
+  "stage": "request",
+  "title": "Sick leave is never stored",
+  "description": "A success message is shown for Sick leave but nothing is saved",
+  "roles_involved": [
+   "employee"
+  ],
+  "trigger_steps": [
+   "create a Sick leave request",
+   "open Leave"
+  ],
+  "correct_behaviour": "Request stored and listed",
+  "observable_symptoms": [
+   "A success message is shown for Sick leave but nothing is saved"
+  ],
+  "detectable_via": "list after saving",
+  "difficulty": "needs state comparison",
+  "family": "state",
+  "keywords": [
+   "sick",
+   "saved",
+   "not",
+   "stored",
+   "missing",
+   "list",
+   "request",
+   "lost"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "P01",
+  "flow": "purchase_order",
+  "stage": "approval",
+  "title": "Large PO skips finance approval",
+  "description": "A PO of 1000 or more becomes Approved after the manager alone",
+  "roles_involved": [
+   "employee",
+   "manager",
+   "finance"
+  ],
+  "trigger_steps": [
+   "Max approves Eva's 1500 PO"
+  ],
+  "correct_behaviour": "Awaiting finance",
+  "observable_symptoms": [
+   "A PO of 1000 or more becomes Approved after the manager alone"
+  ],
+  "detectable_via": "status after manager approval",
+  "difficulty": "needs state comparison",
+  "family": "ordering",
+  "keywords": [
+   "finance",
+   "approval",
+   "skipped",
+   "1000",
+   "manager",
+   "only",
+   "approved",
+   "large"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "P02",
+  "flow": "purchase_order",
+  "stage": "approval",
+  "title": "Requester can approve own PO",
+  "description": "The requester is offered Approve on their own PO and it succeeds",
+  "roles_involved": [
+   "employee"
+  ],
+  "trigger_steps": [
+   "Eli opens own Submitted PO",
+   "Eli approves it"
+  ],
+  "correct_behaviour": "No button and refused",
+  "observable_symptoms": [
+   "The requester is offered Approve on their own PO and it succeeds"
+  ],
+  "detectable_via": "own row; direct POST",
+  "difficulty": "needs negative test",
+  "family": "authorization",
+  "keywords": [
+   "requester",
+   "approve",
+   "own",
+   "purchase",
+   "order",
+   "self",
+   "approval"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "P03",
+  "flow": "purchase_order",
+  "stage": "create/edit",
+  "title": "Editing an approved PO keeps it approved",
+  "description": "The PO stays Approved with the new amount",
+  "roles_involved": [
+   "employee",
+   "manager"
+  ],
+  "trigger_steps": [
+   "Eva edits the price on an Approved PO"
+  ],
+  "correct_behaviour": "Back to Submitted, approvals cleared",
+  "observable_symptoms": [
+   "The PO stays Approved with the new amount"
+  ],
+  "detectable_via": "status and total after edit",
+  "difficulty": "needs state comparison",
+  "family": "state",
+  "keywords": [
+   "edit",
+   "edited",
+   "changed",
+   "amount",
+   "stays",
+   "remains",
+   "approved",
+   "reapproval",
+   "reset"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "P04",
+  "flow": "purchase_order",
+  "stage": "receipt",
+  "title": "Over-receipt accepted",
+  "description": "More units than ordered can be received",
+  "roles_involved": [
+   "employee"
+  ],
+  "trigger_steps": [
+   "record a received quantity above the ordered quantity"
+  ],
+  "correct_behaviour": "Refused",
+  "observable_symptoms": [
+   "More units than ordered can be received"
+  ],
+  "detectable_via": "negative test on receipt form",
+  "difficulty": "needs negative test",
+  "family": "validation",
+  "keywords": [
+   "received",
+   "quantity",
+   "above",
+   "exceeds",
+   "more",
+   "than",
+   "ordered",
+   "accepted",
+   "over",
+   "receipt"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "P05",
+  "flow": "purchase_order",
+  "stage": "invoice",
+  "title": "Invoice and payment without goods receipt",
+  "description": "An invoice can be recorded and paid before any goods receipt",
+  "roles_involved": [
+   "finance"
+  ],
+  "trigger_steps": [
+   "Fay records an invoice on an Approved PO with nothing received",
+   "Fay presses Pay"
+  ],
+  "correct_behaviour": "Refused until something is received",
+  "observable_symptoms": [
+   "An invoice can be recorded and paid before any goods receipt"
+  ],
+  "detectable_via": "PO detail as finance",
+  "difficulty": "needs negative test",
+  "family": "ordering",
+  "keywords": [
+   "invoice",
+   "before",
+   "goods",
+   "receipt",
+   "without",
+   "received",
+   "paid",
+   "payment"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "P06",
+  "flow": "purchase_order",
+  "stage": "payment",
+  "title": "Invoice can be paid twice",
+  "description": "A paid invoice can be paid again and a second payment is recorded",
+  "roles_involved": [
+   "finance"
+  ],
+  "trigger_steps": [
+   "Fay pays an invoice",
+   "Fay presses Pay again"
+  ],
+  "correct_behaviour": "Paid once; no button",
+  "observable_symptoms": [
+   "A paid invoice can be paid again and a second payment is recorded"
+  ],
+  "detectable_via": "payments on PO detail",
+  "difficulty": "needs state comparison",
+  "family": "idempotency",
+  "keywords": [
+   "invoice",
+   "paid",
+   "twice",
+   "again",
+   "double",
+   "payment",
+   "duplicate"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "P07",
+  "flow": "purchase_order",
+  "stage": "create/edit",
+  "title": "Removing a line keeps the old total",
+  "description": "The total does not change after removing a line",
+  "roles_involved": [
+   "employee"
+  ],
+  "trigger_steps": [
+   "add two lines",
+   "remove one line"
+  ],
+  "correct_behaviour": "Total recalculated",
+  "observable_symptoms": [
+   "The total does not change after removing a line"
+  ],
+  "detectable_via": "total vs lines on PO detail",
+  "difficulty": "needs state comparison",
+  "family": "calculation",
+  "keywords": [
+   "remove",
+   "removed",
+   "line",
+   "item",
+   "total",
+   "not",
+   "recalculated",
+   "unchanged"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "P08",
+  "flow": "purchase_order",
+  "stage": "cancellation",
+  "title": "Paid PO can be cancelled",
+  "description": "A paid PO can be cancelled and its paid invoice flips to Cancelled",
+  "roles_involved": [
+   "employee"
+  ],
+  "trigger_steps": [
+   "open a Paid PO",
+   "Cancel it"
+  ],
+  "correct_behaviour": "Refused",
+  "observable_symptoms": [
+   "A paid PO can be cancelled and its paid invoice flips to Cancelled"
+  ],
+  "detectable_via": "PO and invoice status",
+  "difficulty": "needs negative test",
+  "family": "ordering",
+  "keywords": [
+   "cancel",
+   "cancelled",
+   "after",
+   "payment",
+   "paid",
+   "invoice",
+   "allowed"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "E01",
+  "flow": "expense",
+  "stage": "submit",
+  "title": "Monthly category limit ignored",
+  "description": "Claims above the monthly category limit are accepted",
+  "roles_involved": [
+   "employee"
+  ],
+  "trigger_steps": [
+   "submit a Meals claim that takes the month over 150"
+  ],
+  "correct_behaviour": "Refused",
+  "observable_symptoms": [
+   "Claims above the monthly category limit are accepted"
+  ],
+  "detectable_via": "negative test on the form",
+  "difficulty": "needs negative test",
+  "family": "validation",
+  "keywords": [
+   "monthly",
+   "category",
+   "limit",
+   "exceeded",
+   "ignored",
+   "over",
+   "accepted",
+   "claim"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "E02",
+  "flow": "expense",
+  "stage": "payment",
+  "title": "Unapproved claim can be paid",
+  "description": "Finance can pay a claim that was never approved",
+  "roles_involved": [
+   "finance"
+  ],
+  "trigger_steps": [
+   "Fay opens a Submitted claim",
+   "Fay presses Pay"
+  ],
+  "correct_behaviour": "No button and refused",
+  "observable_symptoms": [
+   "Finance can pay a claim that was never approved"
+  ],
+  "detectable_via": "finance list; direct POST",
+  "difficulty": "needs negative test",
+  "family": "ordering",
+  "keywords": [
+   "pay",
+   "paid",
+   "unapproved",
+   "never",
+   "approved",
+   "submitted",
+   "claim",
+   "finance"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "E03",
+  "flow": "expense",
+  "stage": "rejection",
+  "title": "Rejected claim counted as reimbursed",
+  "description": "The rejected amount is added to Reimbursed total",
+  "roles_involved": [
+   "manager",
+   "employee"
+  ],
+  "trigger_steps": [
+   "note Reimbursed total",
+   "Max rejects a claim",
+   "open Balances"
+  ],
+  "correct_behaviour": "Total unchanged",
+  "observable_symptoms": [
+   "The rejected amount is added to Reimbursed total"
+  ],
+  "detectable_via": "balance before/after",
+  "difficulty": "needs state comparison",
+  "family": "calculation",
+  "keywords": [
+   "rejected",
+   "reject",
+   "claim",
+   "counted",
+   "reimbursed",
+   "total",
+   "added"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "E04",
+  "flow": "expense",
+  "stage": "approval",
+  "title": "Amount truncated on approval",
+  "description": "Decimals are dropped from the amount when approved",
+  "roles_involved": [
+   "employee",
+   "manager"
+  ],
+  "trigger_steps": [
+   "Max approves a 120.50 claim"
+  ],
+  "correct_behaviour": "Amount stays 120.50",
+  "observable_symptoms": [
+   "Decimals are dropped from the amount when approved"
+  ],
+  "detectable_via": "amount before/after approval",
+  "difficulty": "needs state comparison",
+  "family": "calculation",
+  "keywords": [
+   "amount",
+   "truncated",
+   "decimals",
+   "cents",
+   "rounded",
+   "changed",
+   "approval",
+   "whole"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "E05",
+  "flow": "expense",
+  "stage": "payment",
+  "title": "Payment does not update Reimbursed total",
+  "description": "Reimbursed total is unchanged after payment",
+  "roles_involved": [
+   "finance",
+   "employee"
+  ],
+  "trigger_steps": [
+   "Fay pays Eli's approved claim",
+   "Eli opens Balances"
+  ],
+  "correct_behaviour": "Total increases by the amount",
+  "observable_symptoms": [
+   "Reimbursed total is unchanged after payment"
+  ],
+  "detectable_via": "balance before/after",
+  "difficulty": "needs state comparison",
+  "family": "calculation",
+  "keywords": [
+   "paid",
+   "payment",
+   "reimbursed",
+   "total",
+   "not",
+   "updated",
+   "unchanged"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "T01",
+  "flow": "ticket",
+  "stage": "reopen",
+  "title": "Reopen does not change status",
+  "description": "The ticket stays Resolved although a success message is shown",
+  "roles_involved": [
+   "customer"
+  ],
+  "trigger_steps": [
+   "Cal reopens a ticket resolved 3 days ago"
+  ],
+  "correct_behaviour": "Status Open, back in queue",
+  "observable_symptoms": [
+   "The ticket stays Resolved although a success message is shown"
+  ],
+  "detectable_via": "status after reopen",
+  "difficulty": "needs state comparison",
+  "family": "state",
+  "keywords": [
+   "reopen",
+   "reopened",
+   "status",
+   "still",
+   "resolved",
+   "unchanged",
+   "not",
+   "open"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "T02",
+  "flow": "ticket",
+  "stage": "resolution",
+  "title": "Resolved ticket stays in open count",
+  "description": "Resolved tickets are still counted as open for the agent",
+  "roles_involved": [
+   "agent"
+  ],
+  "trigger_steps": [
+   "note Alan's open count",
+   "Alan resolves a ticket"
+  ],
+  "correct_behaviour": "Count drops by one",
+  "observable_symptoms": [
+   "Resolved tickets are still counted as open for the agent"
+  ],
+  "detectable_via": "agent dashboard count",
+  "difficulty": "needs state comparison",
+  "family": "cross-view",
+  "keywords": [
+   "resolved",
+   "ticket",
+   "open",
+   "count",
+   "agent",
+   "still",
+   "counted",
+   "dashboard"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "T03",
+  "flow": "ticket",
+  "stage": "escalation",
+  "title": "Escalate only changes the label",
+  "description": "The ticket is labelled Escalated but priority and assignee do not change",
+  "roles_involved": [
+   "agent"
+  ],
+  "trigger_steps": [
+   "Alan escalates a ticket"
+  ],
+  "correct_behaviour": "Priority High, assigned to admin",
+  "observable_symptoms": [
+   "The ticket is labelled Escalated but priority and assignee do not change"
+  ],
+  "detectable_via": "ticket detail after escalation",
+  "difficulty": "needs state comparison",
+  "family": "state",
+  "keywords": [
+   "escalate",
+   "escalated",
+   "priority",
+   "not",
+   "high",
+   "assignee",
+   "unchanged",
+   "reassigned",
+   "admin"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "T04",
+  "flow": "ticket",
+  "stage": "view",
+  "title": "Customer can read another customer's ticket",
+  "description": "A customer can open another customer's ticket by its id",
+  "roles_involved": [
+   "customer"
+  ],
+  "trigger_steps": [
+   "Cora opens /tickets/2"
+  ],
+  "correct_behaviour": "Not found",
+  "observable_symptoms": [
+   "A customer can open another customer's ticket by its id"
+  ],
+  "detectable_via": "direct URL as another customer",
+  "difficulty": "needs negative test",
+  "family": "authorization",
+  "keywords": [
+   "customer",
+   "view",
+   "another",
+   "other",
+   "ticket",
+   "url",
+   "id",
+   "access",
+   "privacy"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "T05",
+  "flow": "ticket",
+  "stage": "resolution",
+  "title": "Resolve works without a note",
+  "description": "A ticket can be resolved without a resolution note",
+  "roles_involved": [
+   "agent"
+  ],
+  "trigger_steps": [
+   "Alan resolves with an empty note"
+  ],
+  "correct_behaviour": "Refused",
+  "observable_symptoms": [
+   "A ticket can be resolved without a resolution note"
+  ],
+  "detectable_via": "negative test on resolve form",
+  "difficulty": "needs negative test",
+  "family": "validation",
+  "keywords": [
+   "resolve",
+   "resolved",
+   "without",
+   "resolution",
+   "note",
+   "empty",
+   "blank",
+   "required"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "X01",
+  "flow": "cross_cutting",
+  "stage": "read-only access",
+  "title": "Auditor can modify records",
+  "description": "The auditor sees Approve/Reject on leave, PO and expense records and they work",
+  "roles_involved": [
+   "auditor"
+  ],
+  "trigger_steps": [
+   "Aud opens Leave",
+   "Aud approves a request"
+  ],
+  "correct_behaviour": "No buttons; POST refused",
+  "observable_symptoms": [
+   "The auditor sees Approve/Reject on leave, PO and expense records and they work"
+  ],
+  "detectable_via": "log in as auditor; direct POST",
+  "difficulty": "needs negative test",
+  "family": "authorization",
+  "keywords": [
+   "auditor",
+   "read",
+   "only",
+   "modify",
+   "change",
+   "approve",
+   "button",
+   "allowed"
+  ],
+  "implementation_notes": "Scope of this bug: Approve and Reject on leave, purchase orders and expense claims."
+ },
+ {
+  "id": "X02",
+  "flow": "cross_cutting",
+  "stage": "audit",
+  "title": "Admin override not audited",
+  "description": "Admin approve/reject leaves no audit entry",
+  "roles_involved": [
+   "admin",
+   "auditor"
+  ],
+  "trigger_steps": [
+   "admin approves a request",
+   "open Audit log"
+  ],
+  "correct_behaviour": "Entry noting override",
+  "observable_symptoms": [
+   "Admin approve/reject leaves no audit entry"
+  ],
+  "detectable_via": "audit log after admin action",
+  "difficulty": "needs state comparison",
+  "family": "audit",
+  "keywords": [
+   "admin",
+   "override",
+   "audit",
+   "log",
+   "entry",
+   "missing",
+   "no",
+   "record"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "X03",
+  "flow": "cross_cutting",
+  "stage": "dashboard",
+  "title": "Pending count differs from the list",
+  "description": "The Pending my approval count differs from the number of listed items",
+  "roles_involved": [
+   "manager"
+  ],
+  "trigger_steps": [
+   "Max opens Dashboard"
+  ],
+  "correct_behaviour": "Count equals rows",
+  "observable_symptoms": [
+   "The Pending my approval count differs from the number of listed items"
+  ],
+  "detectable_via": "compare count with list",
+  "difficulty": "obvious",
+  "family": "cross-view",
+  "keywords": [
+   "dashboard",
+   "pending",
+   "approval",
+   "count",
+   "differs",
+   "mismatch",
+   "list",
+   "wrong",
+   "number"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "X04",
+  "flow": "cross_cutting",
+  "stage": "notification",
+  "title": "No notification on rejection",
+  "description": "The requester is not notified when something is rejected",
+  "roles_involved": [
+   "manager",
+   "employee"
+  ],
+  "trigger_steps": [
+   "Max rejects Eli's request",
+   "Eli opens Notifications"
+  ],
+  "correct_behaviour": "Notification received",
+  "observable_symptoms": [
+   "The requester is not notified when something is rejected"
+  ],
+  "detectable_via": "notifications page",
+  "difficulty": "needs two roles",
+  "family": "notification",
+  "keywords": [
+   "reject",
+   "rejected",
+   "notification",
+   "missing",
+   "not",
+   "sent",
+   "notified"
+  ],
+  "implementation_notes": ""
+ }
+]

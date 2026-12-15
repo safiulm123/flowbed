@@ -1,0 +1,4 @@
+[
+  {"flow": "leave", "stage": "approval", "summary": "Approved leave leaves the balance unchanged: days were not deducted"},
+  {"flow": "leave", "stage": "rejection", "summary": "Rejecting does not deduct any balance"}
+]

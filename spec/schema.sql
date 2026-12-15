@@ -1,0 +1,39 @@
+-- Shared SQLite schema. Running this file wipes all data.
+DROP TABLE IF EXISTS users; DROP TABLE IF EXISTS balances; DROP TABLE IF EXISTS leave_requests;
+DROP TABLE IF EXISTS purchase_orders; DROP TABLE IF EXISTS po_lines; DROP TABLE IF EXISTS invoices;
+DROP TABLE IF EXISTS payments; DROP TABLE IF EXISTS expense_claims; DROP TABLE IF EXISTS tickets;
+DROP TABLE IF EXISTS ticket_notes; DROP TABLE IF EXISTS notifications; DROP TABLE IF EXISTS audit_log;
+DROP TABLE IF EXISTS sessions; DROP TABLE IF EXISTS meta;
+
+CREATE TABLE users (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL,
+  password TEXT NOT NULL, role TEXT NOT NULL, manager_id INTEGER, active INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE balances (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL,
+  annual INTEGER NOT NULL, sick INTEGER NOT NULL, reimbursed_cents INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE leave_requests (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, type TEXT NOT NULL,
+  start_date TEXT NOT NULL, end_date TEXT NOT NULL, days INTEGER NOT NULL, deducted_days INTEGER NOT NULL DEFAULT 0,
+  reason TEXT NOT NULL, status TEXT NOT NULL, decided_by INTEGER, created_at TEXT NOT NULL);
+CREATE TABLE purchase_orders (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, title TEXT NOT NULL,
+  total_cents INTEGER NOT NULL, status TEXT NOT NULL, manager_approved_by INTEGER, finance_approved_by INTEGER,
+  created_at TEXT NOT NULL);
+CREATE TABLE po_lines (id INTEGER PRIMARY KEY AUTOINCREMENT, po_id INTEGER NOT NULL, item TEXT NOT NULL,
+  qty INTEGER NOT NULL, price_cents INTEGER NOT NULL, received_qty INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE invoices (id INTEGER PRIMARY KEY AUTOINCREMENT, po_id INTEGER NOT NULL, amount_cents INTEGER NOT NULL,
+  status TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE payments (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, ref_id INTEGER NOT NULL,
+  amount_cents INTEGER NOT NULL, paid_by INTEGER NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE expense_claims (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, category TEXT NOT NULL,
+  amount_cents INTEGER NOT NULL, expense_date TEXT NOT NULL, description TEXT NOT NULL, status TEXT NOT NULL,
+  decided_by INTEGER, created_at TEXT NOT NULL);
+CREATE TABLE tickets (id INTEGER PRIMARY KEY AUTOINCREMENT, customer_id INTEGER NOT NULL, assignee_id INTEGER,
+  subject TEXT NOT NULL, description TEXT NOT NULL, priority TEXT NOT NULL, escalated INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL, resolved_at TEXT, created_at TEXT NOT NULL);
+CREATE TABLE ticket_notes (id INTEGER PRIMARY KEY AUTOINCREMENT, ticket_id INTEGER NOT NULL, user_id INTEGER NOT NULL,
+  kind TEXT NOT NULL, body TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE notifications (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, message TEXT NOT NULL,
+  created_at TEXT NOT NULL);
+CREATE TABLE audit_log (id INTEGER PRIMARY KEY AUTOINCREMENT, actor_id INTEGER NOT NULL, action TEXT NOT NULL,
+  entity TEXT NOT NULL, record_id INTEGER NOT NULL, before_value TEXT NOT NULL, after_value TEXT NOT NULL,
+  note TEXT NOT NULL, created_at TEXT NOT NULL);
+-- Internal tables, never part of the truth dump.
+CREATE TABLE sessions (token TEXT PRIMARY KEY, user_id INTEGER NOT NULL, flash TEXT, flash_error INTEGER);
+CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);

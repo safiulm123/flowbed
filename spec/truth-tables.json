@@ -1,0 +1,111 @@
+{
+ "users": [
+  "id",
+  "name",
+  "email",
+  "role",
+  "manager_id",
+  "active"
+ ],
+ "balances": [
+  "id",
+  "user_id",
+  "annual",
+  "sick",
+  "reimbursed_cents"
+ ],
+ "leave_requests": [
+  "id",
+  "user_id",
+  "type",
+  "start_date",
+  "end_date",
+  "days",
+  "deducted_days",
+  "reason",
+  "status",
+  "decided_by",
+  "created_at"
+ ],
+ "purchase_orders": [
+  "id",
+  "user_id",
+  "title",
+  "total_cents",
+  "status",
+  "manager_approved_by",
+  "finance_approved_by",
+  "created_at"
+ ],
+ "po_lines": [
+  "id",
+  "po_id",
+  "item",
+  "qty",
+  "price_cents",
+  "received_qty"
+ ],
+ "invoices": [
+  "id",
+  "po_id",
+  "amount_cents",
+  "status",
+  "created_at"
+ ],
+ "payments": [
+  "id",
+  "kind",
+  "ref_id",
+  "amount_cents",
+  "paid_by",
+  "created_at"
+ ],
+ "expense_claims": [
+  "id",
+  "user_id",
+  "category",
+  "amount_cents",
+  "expense_date",
+  "description",
+  "status",
+  "decided_by",
+  "created_at"
+ ],
+ "tickets": [
+  "id",
+  "customer_id",
+  "assignee_id",
+  "subject",
+  "description",
+  "priority",
+  "escalated",
+  "status",
+  "resolved_at",
+  "created_at"
+ ],
+ "ticket_notes": [
+  "id",
+  "ticket_id",
+  "user_id",
+  "kind",
+  "body",
+  "created_at"
+ ],
+ "notifications": [
+  "id",
+  "user_id",
+  "message",
+  "created_at"
+ ],
+ "audit_log": [
+  "id",
+  "actor_id",
+  "action",
+  "entity",
+  "record_id",
+  "before_value",
+  "after_value",
+  "note",
+  "created_at"
+ ]
+}

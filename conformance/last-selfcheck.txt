@@ -1,0 +1,51 @@
+bug  | python      | php         | nextjs     
+     | trig / clean | trig / clean | trig / clean
+B01  | yes / yes   | yes / yes   | yes / yes  
+B02  | yes / yes   | yes / yes   | yes / yes  
+B03  | yes / yes   | yes / yes   | yes / yes  
+B04  | yes / yes   | yes / yes   | yes / yes  
+L01  | yes / yes   | yes / yes   | yes / yes  
+L02  | yes / yes   | yes / yes   | yes / yes  
+L03  | yes / yes   | yes / yes   | yes / yes  
+L04  | yes / yes   | yes / yes   | yes / yes  
+L05  | yes / yes   | yes / yes   | yes / yes  
+L06  | yes / yes   | yes / yes   | yes / yes  
+L07  | yes / yes   | yes / yes   | yes / yes  
+L08  | yes / yes   | yes / yes   | yes / yes  
+L09  | yes / yes   | yes / yes   | yes / yes  
+L10  | yes / yes   | yes / yes   | yes / yes  
+L11  | yes / yes   | yes / yes   | yes / yes  
+L12  | yes / yes   | yes / yes   | yes / yes  
+L13  | yes / yes   | yes / yes   | yes / yes  
+P01  | yes / yes   | yes / yes   | yes / yes  
+P02  | yes / yes   | yes / yes   | yes / yes  
+P03  | yes / yes   | yes / yes   | yes / yes  
+P04  | yes / yes   | yes / yes   | yes / yes  
+P05  | yes / yes   | yes / yes   | yes / yes  
+P06  | yes / yes   | yes / yes   | yes / yes  
+P07  | yes / yes   | yes / yes   | yes / yes  
+P08  | yes / yes   | yes / yes   | yes / yes  
+E01  | yes / yes   | yes / yes   | yes / yes  
+E02  | yes / yes   | yes / yes   | yes / yes  
+E03  | yes / yes   | yes / yes   | yes / yes  
+E04  | yes / yes   | yes / yes   | yes / yes  
+E05  | yes / yes   | yes / yes   | yes / yes  
+T01  | yes / yes   | yes / yes   | yes / yes  
+T02  | yes / yes   | yes / yes   | yes / yes  
+T03  | yes / yes   | yes / yes   | yes / yes  
+T04  | yes / yes   | yes / yes   | yes / yes  
+T05  | yes / yes   | yes / yes   | yes / yes  
+X01  | yes / yes   | yes / yes   | yes / yes  
+X02  | yes / yes   | yes / yes   | yes / yes  
+X03  | yes / yes   | yes / yes   | yes / yes  
+X04  | yes / yes   | yes / yes   | yes / yes  
+
+python clean rules + crawl: passed
+python all-bugs stability: passed
+python with all bugs on, single-bug script cannot see: L04 L05 L08
+php clean rules + crawl: passed
+php all-bugs stability: passed
+php with all bugs on, single-bug script cannot see: L04 L05 L08
+nextjs clean rules + crawl: passed
+nextjs all-bugs stability: passed
+nextjs with all bugs on, single-bug script cannot see: L04 L05 L08
