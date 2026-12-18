@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}{{ course.code }} gradebook{% endblock %}
+{% block body %}
+<p class="crumbs"><a href="/courses/{{ course.id }}">{{ course.code }}</a> / Gradebook</p>
+<h1>{{ course.code }} gradebook</h1>
+<p class="muted">Course grade = points earned ÷ points possible over released assignments and all quizzes. Missing work counts as 0. Certificates need 60% and graded work for every assignment.</p>
+<section class="card">
+<table><thead><tr><th>Student</th><th>Status</th><th>Earned</th><th>Possible</th><th>Grade</th><th>Letter</th><th>Missing work</th><th>Certificate</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.e.name }}</td><td><span class="badge s-{{ r.e.status|lower }}">{{ r.e.status }}</span></td>
+  <td>{{ fmt(r.grade.earned) }}</td><td>{{ r.grade.possible }}</td><td>{{ fmt(r.grade.pct) }}%</td><td>{{ r.grade.letter }}</td>
+  <td>{{ r.missing|join(', ') or 'None' }}</td>
+  <td>{% if r.e.status == 'Enrolled' %}<form method="post" action="/courses/{{ course.id }}/certificates/{{ r.e.student_id }}"><button class="btn small">Issue certificate to {{ r.e.name }}</button></form>{% else %}Issued{% endif %}</td></tr>
+{% else %}<tr><td colspan="8" class="muted">No students.</td></tr>{% endfor %}
+</tbody></table>
+</section>
+{% endblock %}

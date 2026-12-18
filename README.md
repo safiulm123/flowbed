@@ -13,3 +13,6 @@ npm run score -- --impl python findings.json
 ```
 Logins and the bug list: `TEST_GUIDE.md`. Contract and rules: `spec/`.
 The servers listen on all network interfaces, with public test passwords and an open `/__reset`: run them only on a trusted network.
+
+## Courseway (second test bed)
+An online learning portal with 15 switchable logic bugs, unrelated to the FlowBed flows. See `courseway/README.md`.

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}New assignment{% endblock %}
+{% block body %}
+<p class="crumbs"><a href="/courses/{{ course.id }}">{{ course.code }}</a> / New assignment</p>
+<h1>New assignment</h1>
+<form class="card form" method="post">
+  <label>Title <input name="title" required></label>
+  <label>Max points <input name="max_points" type="number" min="1" max="100" required></label>
+  <label>Due date <input name="due_date" type="date" required></label>
+  <button class="btn">Create assignment</button>
+</form>
+{% endblock %}

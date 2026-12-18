@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Notifications{% endblock %}
+{% block body %}
+<h1>Notifications</h1>
+<section class="card"><ul class="feed">{% for n in rows %}<li><span class="muted">{{ n.created_on }}</span> {{ n.message }}</li>{% else %}<li class="muted">No notifications.</li>{% endfor %}</ul></section>
+{% endblock %}

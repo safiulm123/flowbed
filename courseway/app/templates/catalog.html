@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Course catalog{% endblock %}
+{% block body %}
+<h1>Course catalog</h1>
+<div class="grid">
+{% for r in rows %}{% set co = r.course %}
+  <article class="card course-card">
+    <header><span class="code">{{ co.code }}</span>
+      {% if r.mine %}<span class="badge s-{{ r.mine|lower }}">{{ r.mine }}{% if r.position %} #{{ r.position }}{% endif %}</span>{% endif %}</header>
+    <h2><a href="/courses/{{ co.id }}">{{ co.title }}</a></h2>
+    <p class="muted">{{ co.description }}</p>
+    <dl><dt>Instructor</dt><dd>{{ r.instructor }}</dd>
+      <dt>Seats</dt><dd>{{ r.enrolled }} / {{ co.capacity }} taken{% if r.waiting %} · {{ r.waiting }} waiting{% endif %}</dd>
+      <dt>Prerequisite</dt><dd>{{ r.prereq.code if r.prereq else 'None' }}</dd>
+      <dt>Drop deadline</dt><dd>{{ co.drop_deadline }}</dd></dl>
+  </article>
+{% endfor %}
+</div>
+{% endblock %}

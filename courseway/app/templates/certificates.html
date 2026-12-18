@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Certificates{% endblock %}
+{% block body %}
+<h1>Certificates</h1>
+<section class="card"><table><thead><tr><th>Number</th><th>Course</th><th>Student</th><th>Grade</th><th>Issued</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.number }}</td><td>{{ r.code }} {{ r.title }}</td><td>{{ r.name }}</td><td>{{ fmt(r.grade_pct) }}%</td><td>{{ r.issued_on }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No certificates yet.</td></tr>{% endfor %}
+</tbody></table></section>
+{% endblock %}

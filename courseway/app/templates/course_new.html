@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}New course{% endblock %}
+{% block body %}
+<h1>New course</h1>
+<form class="card form" method="post">
+  <label>Code <input name="code" required maxlength="10"></label>
+  <label>Title <input name="title" required></label>
+  <label>Description <textarea name="description" rows="3"></textarea></label>
+  <label>Instructor <select name="instructor_id" required><option value="">Choose…</option>{% for i in instructors %}<option value="{{ i.id }}">{{ i.name }}</option>{% endfor %}</select></label>
+  <label>Capacity <input name="capacity" type="number" min="1" max="500" required></label>
+  <label>Prerequisite <select name="prereq_id"><option value="">None</option>{% for c in courses %}<option value="{{ c.id }}">{{ c.code }} {{ c.title }}</option>{% endfor %}</select></label>
+  <label>Drop deadline <input name="drop_deadline" type="date" required></label>
+  <button class="btn">Create course</button>
+</form>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Submission #{{ s.id }}{% endblock %}
+{% block body %}
+<p class="crumbs"><a href="/courses/{{ course.id }}">{{ course.code }}</a> / <a href="/assignments/{{ a.id }}">{{ a.title }}</a> / #{{ s.id }}</p>
+<h1>Submission #{{ s.id }}</h1>
+<section class="card">
+  <dl class="row"><dt>Student</dt><dd>{{ student.name }}</dd><dt>Assignment</dt><dd>{{ a.title }} ({{ a.max_points }} pts, due {{ a.due_date }})</dd>
+    <dt>Submitted</dt><dd>{{ s.submitted_on }}</dd><dt>Days late</dt><dd>{{ s.days_late }}</dd><dt>Penalty</dt><dd>{{ s.penalty_pct }}%</dd>
+    <dt>Status</dt><dd><span class="badge s-{{ s.status|lower }}">{{ s.status }}</span></dd>
+    {% if s.status == 'Graded' %}
+      {% if show_grade %}<dt>Raw score</dt><dd>{{ s.raw_score }} / {{ a.max_points }}</dd><dt>Final score</dt><dd>{{ fmt(s.final_score) }} / {{ a.max_points }}</dd><dt>Feedback</dt><dd>{{ s.feedback or '-' }}</dd>
+      {% else %}<dt>Grade</dt><dd>Grade pending release</dd>{% endif %}
+    {% endif %}</dl>
+  <h2>Answer</h2><p class="body">{{ s.body }}</p>
+</section>
+{% if can_grade %}
+<form class="card form" method="post" action="/submissions/{{ s.id }}/grade">
+  <h2>{{ 'Regrade' if s.status == 'Graded' else 'Grade' }}</h2>
+  <p class="muted">The {{ s.penalty_pct }}% late penalty is applied to the score you enter.</p>
+  <label>Score (0–{{ a.max_points }}) <input name="score" type="number" min="0" max="{{ a.max_points }}" value="{{ s.raw_score if s.raw_score is not none else '' }}" required></label>
+  <label>Feedback <textarea name="feedback" rows="3">{{ s.feedback or '' }}</textarea></label>
+  <button class="btn">Save grade</button>
+</form>
+{% endif %}
+{% endblock %}

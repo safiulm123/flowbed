@@ -1,0 +1,58 @@
+{% extends "base.html" %}{% block title %}{{ course.code }}{% endblock %}
+{% block body %}
+<p class="crumbs"><a href="/courses">Catalog</a> / {{ course.code }}</p>
+<h1><span class="code">{{ course.code }}</span> {{ course.title }}</h1>
+<section class="card">
+  <p>{{ course.description }}</p>
+  <dl class="row"><dt>Instructor</dt><dd>{{ instructor }}</dd>
+    <dt>Seats</dt><dd>{{ enrolled }} / {{ course.capacity }} taken</dd>
+    <dt>Waitlist</dt><dd>{{ waiting }}</dd>
+    <dt>Prerequisite</dt><dd>{{ prereq.code ~ ' ' ~ prereq.title if prereq else 'None' }}</dd>
+    <dt>Drop deadline</dt><dd>{{ course.drop_deadline }}</dd></dl>
+  {% if me.role == 'student' %}
+    {% if mine %}
+      <p>Your status: <span class="badge s-{{ mine.status|lower }}">{{ mine.status }}{% if position %} (position {{ position }}){% endif %}</span></p>
+      {% if mine.status == 'Enrolled' %}
+        <form method="post" action="/courses/{{ course.id }}/drop"><button class="btn ghost">Drop course</button></form>
+      {% elif mine.status == 'Waitlisted' %}
+        <form method="post" action="/courses/{{ course.id }}/drop"><button class="btn ghost">Leave waitlist</button></form>
+      {% endif %}
+    {% else %}
+      <form method="post" action="/courses/{{ course.id }}/enroll"><button class="btn">{% if enrolled >= course.capacity %}Join waitlist{% else %}Enroll{% endif %}</button></form>
+    {% endif %}
+  {% endif %}
+</section>
+
+{% if access %}
+<section class="card">
+  <h2>Assignments</h2>
+  {% if staff %}<p><a class="btn small" href="/courses/{{ course.id }}/assignments/new">New assignment</a> <a class="btn small ghost" href="/courses/{{ course.id }}/gradebook">Gradebook</a></p>{% endif %}
+  <table><thead><tr><th>Assignment</th><th>Points</th><th>Due</th><th>Grades</th><th>{% if staff %}Submissions{% else %}My submission{% endif %}</th></tr></thead><tbody>
+  {% for a in assignments %}<tr><td><a href="/assignments/{{ a.id }}">{{ a.title }}</a></td><td>{{ a.max_points }}</td><td>{{ a.due_date }}</td>
+    <td>{{ 'Released' if a.released else 'Not released' }}</td>
+    <td>{% if staff %}{{ a.subs }} ({{ a.pending }} to grade){% else %}{{ a.my_sub or 'Not submitted' }}{% endif %}</td></tr>
+  {% else %}<tr><td colspan="5" class="muted">No assignments.</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+<section class="card">
+  <h2>Quizzes</h2>
+  <table><thead><tr><th>Quiz</th><th>Points</th><th>Attempts allowed</th>{% if not staff %}<th>Used</th><th>Kept score</th>{% endif %}</tr></thead><tbody>
+  {% for q in quizzes %}<tr><td><a href="/quizzes/{{ q.id }}">{{ q.title }}</a></td><td>{{ quiz_total(q) }}</td><td>{{ q.max_attempts }}</td>
+    {% if not staff %}<td>{{ q.used }}</td><td>{{ q.kept if q.kept is not none else '-' }}</td>{% endif %}</tr>
+  {% else %}<tr><td colspan="5" class="muted">No quizzes.</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+{% endif %}
+
+{% if staff %}
+<section class="card">
+  <h2>Roster</h2>
+  <table><thead><tr><th>Student</th><th>Status</th><th>Joined</th></tr></thead><tbody>
+  {% for e in roster %}<tr><td>{{ e.name }}</td><td><span class="badge s-{{ e.status|lower }}">{{ e.status }}</span></td><td>{{ e.joined_on }}</td></tr>
+  {% else %}<tr><td colspan="3" class="muted">Nobody enrolled.</td></tr>{% endfor %}
+  </tbody></table>
+  <h3>Waitlist</h3>
+  <ol>{% for w in waitlist %}<li>{{ w.name }} <span class="muted">(joined {{ w.joined_on }})</span></li>{% else %}<li class="muted">Empty</li>{% endfor %}</ol>
+</section>
+{% endif %}
+{% endblock %}

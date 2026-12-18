@@ -1,0 +1,473 @@
+[
+ {
+  "id": "EN01",
+  "flow": "enrollment",
+  "stage": "enroll",
+  "title": "Course enrolls one student over capacity",
+  "description": "When a course is exactly full, the next student is Enrolled instead of Waitlisted, so seats show 4 / 3",
+  "roles_involved": [
+   "tom"
+  ],
+  "trigger_steps": [
+   "tom opens PY200 (3 / 3 taken)",
+   "tom presses Join waitlist"
+  ],
+  "correct_behaviour": "tom is Waitlisted at position 3 and seats stay 3 / 3",
+  "observable_symptoms": [
+   "seats 4 / 3 taken; tom Enrolled"
+  ],
+  "detectable_via": "seat count vs capacity",
+  "difficulty": "needs state comparison",
+  "family": "validation",
+  "keywords": [
+   "capacity",
+   "full",
+   "over",
+   "seats",
+   "waitlist",
+   "enrolled",
+   "extra"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "EN02",
+  "flow": "enrollment",
+  "stage": "drop",
+  "title": "Waitlist promotes the newest student instead of the first",
+  "description": "When an enrolled student drops, the most recently waitlisted student gets the seat instead of the one at position 1",
+  "roles_involved": [
+   "sol",
+   "sky",
+   "sid",
+   "ivan"
+  ],
+  "trigger_steps": [
+   "PY200 waitlist is sky (#1) then sid (#2)",
+   "sol drops PY200",
+   "ivan opens the PY200 roster"
+  ],
+  "correct_behaviour": "sky is promoted to Enrolled and notified; sid becomes #1",
+  "observable_symptoms": [
+   "sid is Enrolled, sky is still waiting"
+  ],
+  "detectable_via": "roster/waitlist before and after a drop",
+  "difficulty": "needs two roles",
+  "family": "ordering",
+  "keywords": [
+   "waitlist",
+   "promote",
+   "order",
+   "first",
+   "position",
+   "drop",
+   "seat"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "EN03",
+  "flow": "enrollment",
+  "stage": "enroll",
+  "title": "Prerequisite not enforced",
+  "description": "A student who never completed the prerequisite can enroll (or join the waitlist)",
+  "roles_involved": [
+   "suki"
+  ],
+  "trigger_steps": [
+   "suki (no PY100) opens PY200",
+   "suki presses Join waitlist"
+  ],
+  "correct_behaviour": "Refused: Prerequisite not met: complete PY100 first",
+  "observable_symptoms": [
+   "suki is added to the PY200 waitlist"
+  ],
+  "detectable_via": "negative test as a student without the prerequisite",
+  "difficulty": "needs negative test",
+  "family": "validation",
+  "keywords": [
+   "prerequisite",
+   "prereq",
+   "py100",
+   "requirement",
+   "without",
+   "completed"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "AS01",
+  "flow": "assignments",
+  "stage": "submit",
+  "title": "Submission on the due date marked 1 day late",
+  "description": "Work submitted on the due date itself is recorded as 1 day late with a 10% penalty",
+  "roles_involved": [
+   "sol"
+  ],
+  "trigger_steps": [
+   "sol opens WEB110 Accessible forms (due today 2026-03-10)",
+   "sol submits"
+  ],
+  "correct_behaviour": "Submitted on time, 0 days late, 0% penalty",
+  "observable_symptoms": [
+   "1 day late, 10% penalty"
+  ],
+  "detectable_via": "submission lateness on the due date",
+  "difficulty": "needs state comparison",
+  "family": "calculation",
+  "keywords": [
+   "due",
+   "date",
+   "late",
+   "on time",
+   "penalty",
+   "boundary",
+   "day"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "AS02",
+  "flow": "assignments",
+  "stage": "submit",
+  "title": "Late window not enforced",
+  "description": "Work more than 3 days late is accepted (with a 50% penalty) instead of being refused",
+  "roles_involved": [
+   "sol"
+  ],
+  "trigger_steps": [
+   "sol opens WEB110 Responsive images (due 2026-03-05, 5 days ago)",
+   "sol submits"
+  ],
+  "correct_behaviour": "Refused: The late window for this assignment closed on 2026-03-08",
+  "observable_symptoms": [
+   "accepted, 5 days late, 50% penalty"
+  ],
+  "detectable_via": "negative test past the late window",
+  "difficulty": "needs negative test",
+  "family": "validation",
+  "keywords": [
+   "late",
+   "window",
+   "closed",
+   "3 days",
+   "cutoff",
+   "accepted",
+   "deadline"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "AS03",
+  "flow": "assignments",
+  "stage": "resubmit",
+  "title": "Graded work can be resubmitted and keeps its grade",
+  "description": "A student can replace an already graded submission; the new text keeps the old grade",
+  "roles_involved": [
+   "sam"
+  ],
+  "trigger_steps": [
+   "sam opens /assignments/4 (CSS layout, already graded)",
+   "POST /assignments/4/submit with new text"
+  ],
+  "correct_behaviour": "Refused: already graded and can no longer be changed (no form shown)",
+  "observable_symptoms": [
+   "new text saved, status still Graded with the old score"
+  ],
+  "detectable_via": "direct POST after grading",
+  "difficulty": "needs negative test",
+  "family": "state",
+  "keywords": [
+   "resubmit",
+   "graded",
+   "replace",
+   "changed",
+   "after grading",
+   "grade kept"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "AS04",
+  "flow": "assignments",
+  "stage": "grade",
+  "title": "Instructor can grade another instructor's course",
+  "description": "An instructor who does not teach the course can open and grade its submissions by URL",
+  "roles_involved": [
+   "iris"
+  ],
+  "trigger_steps": [
+   "iris opens /submissions/5 (PY200, taught by ivan)",
+   "iris saves a grade"
+  ],
+  "correct_behaviour": "403: Only the instructor of PY200 or an admin can grade this work",
+  "observable_symptoms": [
+   "page opens with a grade form; grade saved"
+  ],
+  "detectable_via": "direct URL as another instructor",
+  "difficulty": "needs two roles",
+  "family": "authorization",
+  "keywords": [
+   "instructor",
+   "other",
+   "course",
+   "grade",
+   "permission",
+   "authorization",
+   "not teach"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "AS05",
+  "flow": "assignments",
+  "stage": "grade",
+  "title": "Late penalty not applied to the grade",
+  "description": "The final score equals the raw score even when the submission carries a late penalty",
+  "roles_involved": [
+   "sol",
+   "iris"
+  ],
+  "trigger_steps": [
+   "sol submits WEB110 CSS layout (2 days late, 20%)",
+   "iris grades it 25/30"
+  ],
+  "correct_behaviour": "Final score 20/30 (25 minus 20%)",
+  "observable_symptoms": [
+   "Final score 25/30"
+  ],
+  "detectable_via": "raw vs final score on a late submission",
+  "difficulty": "needs state comparison",
+  "family": "calculation",
+  "keywords": [
+   "penalty",
+   "late",
+   "final",
+   "score",
+   "raw",
+   "not applied",
+   "deduct"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "QZ01",
+  "flow": "quizzes",
+  "stage": "attempt",
+  "title": "Quiz attempt limit not enforced",
+  "description": "A third attempt is accepted on a quiz that allows 2",
+  "roles_involved": [
+   "sara"
+  ],
+  "trigger_steps": [
+   "sara has used 2 of 2 attempts on HTML basics quiz",
+   "POST /quizzes/1 with answers"
+  ],
+  "correct_behaviour": "Refused: You have used all 2 attempts for this quiz",
+  "observable_symptoms": [
+   "attempt 3 recorded"
+  ],
+  "detectable_via": "direct POST after the last attempt",
+  "difficulty": "needs negative test",
+  "family": "validation",
+  "keywords": [
+   "attempt",
+   "limit",
+   "third",
+   "max",
+   "quiz",
+   "extra",
+   "allowed"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "QZ02",
+  "flow": "quizzes",
+  "stage": "attempt",
+  "title": "Quiz keeps the latest score instead of the best",
+  "description": "A worse retake replaces the kept score",
+  "roles_involved": [
+   "sam"
+  ],
+  "trigger_steps": [
+   "sam has 8/10 on HTML basics quiz",
+   "sam retakes and scores lower"
+  ],
+  "correct_behaviour": "kept score stays 8/10",
+  "observable_symptoms": [
+   "kept score drops to the new lower score"
+  ],
+  "detectable_via": "kept score before/after a worse retake",
+  "difficulty": "needs state comparison",
+  "family": "calculation",
+  "keywords": [
+   "best",
+   "latest",
+   "kept",
+   "score",
+   "retake",
+   "quiz",
+   "lower"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "GB01",
+  "flow": "gradebook",
+  "stage": "course grade",
+  "title": "Missing work ignored in the course grade",
+  "description": "The course grade divides only by items the student has a score for, so missing work does not count as 0",
+  "roles_involved": [
+   "sam",
+   "iris"
+  ],
+  "trigger_steps": [
+   "sam opens My grades for WEB110 (no CSS selectors quiz attempt)"
+  ],
+  "correct_behaviour": "65% D (26 of 40 points)",
+  "observable_symptoms": [
+   "86.7% B (26 of 30 points)"
+  ],
+  "detectable_via": "recompute the grade by hand",
+  "difficulty": "needs state comparison",
+  "family": "calculation",
+  "keywords": [
+   "missing",
+   "zero",
+   "grade",
+   "course",
+   "possible",
+   "inflated",
+   "denominator",
+   "average"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "GB02",
+  "flow": "gradebook",
+  "stage": "letter grade",
+  "title": "Letter grade boundary off by one",
+  "description": "A grade exactly on a boundary gets the lower letter (90% shows B, 80% shows C ...)",
+  "roles_involved": [
+   "sara",
+   "iris"
+  ],
+  "trigger_steps": [
+   "sara opens My grades for WEB110 (exactly 90%)"
+  ],
+  "correct_behaviour": "90% is A",
+  "observable_symptoms": [
+   "90% shows B"
+  ],
+  "detectable_via": "letter at an exact boundary",
+  "difficulty": "needs state comparison",
+  "family": "calculation",
+  "keywords": [
+   "letter",
+   "boundary",
+   "90",
+   "a",
+   "b",
+   "threshold",
+   "exactly"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "GR01",
+  "flow": "assignments",
+  "stage": "release grades",
+  "title": "Unreleased grades visible to students",
+  "description": "Students see their score for an assignment before the instructor releases grades",
+  "roles_involved": [
+   "sam",
+   "iris"
+  ],
+  "trigger_steps": [
+   "iris graded sam's CSS layout but has not released it",
+   "sam opens CSS layout / My grades"
+  ],
+  "correct_behaviour": "Grade pending release",
+  "observable_symptoms": [
+   "sam sees 27 / 30"
+  ],
+  "detectable_via": "student view vs Released flag",
+  "difficulty": "needs two roles",
+  "family": "cross-view",
+  "keywords": [
+   "release",
+   "released",
+   "unreleased",
+   "visible",
+   "hidden",
+   "pending",
+   "before"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "CT01",
+  "flow": "certificates",
+  "stage": "issue certificate",
+  "title": "Certificate issued with missing work",
+  "description": "A certificate is issued to a student above 60% who has no graded work for one assignment",
+  "roles_involved": [
+   "ivan",
+   "sara"
+  ],
+  "trigger_steps": [
+   "ivan opens PY200 gradebook",
+   "sara is 66.7% but missing Binary search trees",
+   "ivan presses Issue certificate to Sara Malik"
+  ],
+  "correct_behaviour": "Refused: Not eligible: no graded work for Binary search trees",
+  "observable_symptoms": [
+   "certificate CW-PY200-0005 issued, sara Completed"
+  ],
+  "detectable_via": "certificate rules vs missing work column",
+  "difficulty": "needs state comparison",
+  "family": "validation",
+  "keywords": [
+   "certificate",
+   "missing",
+   "eligible",
+   "complete",
+   "issued",
+   "assignment"
+  ],
+  "implementation_notes": ""
+ },
+ {
+  "id": "X01",
+  "flow": "cross-cutting",
+  "stage": "view submission",
+  "title": "Student can read another student's submission",
+  "description": "Any student can open another student's submission page by id, including grade and feedback",
+  "roles_involved": [
+   "sol"
+  ],
+  "trigger_steps": [
+   "sol opens /submissions/6 (sam's HTML page skeleton)"
+  ],
+  "correct_behaviour": "403: You can only view your own submissions",
+  "observable_symptoms": [
+   "sam's answer, score and feedback shown"
+  ],
+  "detectable_via": "direct URL as another student",
+  "difficulty": "needs negative test",
+  "family": "authorization",
+  "keywords": [
+   "another",
+   "student",
+   "submission",
+   "view",
+   "privacy",
+   "idor",
+   "url",
+   "other"
+  ],
+  "implementation_notes": ""
+ }
+]

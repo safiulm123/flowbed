@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block body %}
+<h1>Welcome back, {{ me.name.split()[0] }}</h1>
+<section class="card">
+  <h2>{% if me.role == 'student' %}My courses{% elif me.role == 'instructor' %}Courses I teach{% else %}All courses{% endif %}</h2>
+  {% if courses %}
+  <div class="tiles">
+  {% for co in courses %}
+    <a class="tile" href="/courses/{{ co.id }}"><span class="code">{{ co.code }}</span><span>{{ co.title }}</span>
+      {% if co.my_status %}<span class="badge s-{{ co.my_status|lower }}">{{ co.my_status }}</span>{% endif %}</a>
+  {% endfor %}
+  </div>
+  {% else %}<p class="muted">No courses yet. <a href="/courses">Browse the catalog</a>.</p>{% endif %}
+</section>
+{% if me.role == 'student' %}
+<section class="card">
+  <h2>Upcoming deadlines</h2>
+  <table><thead><tr><th>Course</th><th>Assignment</th><th>Due</th><th>My status</th></tr></thead><tbody>
+  {% for a in upcoming %}<tr><td>{{ a.code }}</td><td><a href="/assignments/{{ a.id }}">{{ a.title }}</a></td><td>{{ a.due_date }}</td><td>{{ a.sub_status or 'Not submitted' }}</td></tr>
+  {% else %}<tr><td colspan="4" class="muted">Nothing due.</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+{% else %}
+<section class="card">
+  <h2>Waiting to be graded <span class="pill">{{ to_grade|length }}</span></h2>
+  <table><thead><tr><th>Submission</th><th>Course</th><th>Assignment</th><th>Student</th><th>Submitted</th><th>Late</th></tr></thead><tbody>
+  {% for s in to_grade %}<tr><td><a href="/submissions/{{ s.id }}">#{{ s.id }}</a></td><td>{{ s.code }}</td><td>{{ s.title }}</td><td>{{ s.name }}</td><td>{{ s.submitted_on }}</td><td>{{ s.days_late }} d</td></tr>
+  {% else %}<tr><td colspan="6" class="muted">All caught up.</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+{% endif %}
+{% endblock %}

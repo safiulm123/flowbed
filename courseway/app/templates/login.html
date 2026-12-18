@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Sign in{% endblock %}
+{% block anon %}
+<form class="card login" method="post">
+  <h1 class="brand">Course<span>way</span></h1>
+  <p class="muted">Learn at your own pace.</p>
+  {% if error %}<p class="flash err" role="alert">{{ error }}</p>{% endif %}
+  <label>Username <input name="username" autocomplete="username" required></label>
+  <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+  <button class="btn">Sign in</button>
+</form>
+{% endblock %}

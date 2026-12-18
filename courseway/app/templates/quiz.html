@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block title %}{{ q.title }}{% endblock %}
+{% block body %}
+<p class="crumbs"><a href="/courses/{{ course.id }}">{{ course.code }}</a> / {{ q.title }}</p>
+<h1>{{ q.title }}</h1>
+<section class="card"><dl class="row"><dt>Points</dt><dd>{{ total }} ({{ questions|length }} questions × 2)</dd><dt>Attempts allowed</dt><dd>{{ q.max_attempts }}</dd><dt>Scoring</dt><dd>Your best attempt is kept</dd></dl></section>
+{% if staff %}
+<section class="card"><h2>Results</h2>
+<table><thead><tr><th>Student</th><th>Attempts used</th><th>Kept score</th></tr></thead><tbody>
+{% for r in results %}<tr><td>{{ r.name }}</td><td>{{ r.used }}</td><td>{{ r.kept_score }} / {{ total }}</td></tr>{% else %}<tr><td colspan="3" class="muted">No attempts yet.</td></tr>{% endfor %}
+</tbody></table></section>
+{% else %}
+<section class="card"><h2>My attempts</h2>
+<table><thead><tr><th>Attempt</th><th>Date</th><th>Score</th></tr></thead><tbody>
+{% for t in attempts %}<tr><td>{{ t.attempt_no }}</td><td>{{ t.taken_on }}</td><td>{{ t.score }} / {{ total }}</td></tr>{% else %}<tr><td colspan="3" class="muted">No attempts yet.</td></tr>{% endfor %}
+</tbody></table>
+<p>Kept score: <strong>{{ kept if kept is not none else '-' }}{% if kept is not none %} / {{ total }}{% endif %}</strong> · Attempts used: {{ attempts|length }} of {{ q.max_attempts }}</p>
+</section>
+{% if can_take %}
+<form class="card form" method="post">
+  <h2>Attempt {{ attempts|length + 1 }}</h2>
+  {% for qq in questions %}{% set n = loop.index %}
+  <fieldset><legend>{{ n }}. {{ qq.q }}</legend>
+    {% for o in qq.options %}<label class="opt"><input type="radio" name="q{{ n }}" value="{{ 'ABCD'[loop.index0] }}" required> {{ o }}</label>{% endfor %}
+  </fieldset>
+  {% endfor %}
+  <button class="btn">Submit attempt</button>
+</form>
+{% else %}<p class="muted">You cannot take this quiz again.</p>{% endif %}
+{% endif %}
+{% endblock %}

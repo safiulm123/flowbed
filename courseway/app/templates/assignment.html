@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% block title %}{{ a.title }}{% endblock %}
+{% block body %}
+<p class="crumbs"><a href="/courses/{{ course.id }}">{{ course.code }}</a> / {{ a.title }}</p>
+<h1>{{ a.title }}</h1>
+<section class="card">
+  <dl class="row"><dt>Points</dt><dd>{{ a.max_points }}</dd><dt>Due</dt><dd>{{ a.due_date }}</dd>
+    <dt>Late policy</dt><dd>10% off per day late, no submissions after 3 days</dd>
+    <dt>Grades</dt><dd>{{ 'Released' if a.released else 'Not released' }}</dd></dl>
+</section>
+{% if staff %}
+<section class="card">
+  <h2>Submissions</h2>
+  {% if not a.released %}<form method="post" action="/assignments/{{ a.id }}/release"><button class="btn small">Release grades</button></form>{% endif %}
+  <table><thead><tr><th>Student</th><th>Submitted</th><th>Days late</th><th>Penalty</th><th>Status</th><th>Raw</th><th>Final</th><th>Action</th></tr></thead><tbody>
+  {% for s in subs %}<tr><td>{{ s.name }}</td><td>{{ s.submitted_on }}</td><td>{{ s.days_late }}</td><td>{{ s.penalty_pct }}%</td>
+    <td><span class="badge s-{{ s.status|lower }}">{{ s.status }}</span></td><td>{{ s.raw_score if s.raw_score is not none else '-' }}</td><td>{{ fmt(s.final_score) }}</td>
+    <td><a href="/submissions/{{ s.id }}">{{ 'Regrade' if s.status == 'Graded' else 'Grade' }} #{{ s.id }}</a></td></tr>
+  {% else %}<tr><td colspan="8" class="muted">No submissions yet.</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+{% else %}
+<section class="card">
+  <h2>My submission</h2>
+  {% if sub %}
+    <dl class="row"><dt>Status</dt><dd><span class="badge s-{{ sub.status|lower }}">{{ sub.status }}</span></dd>
+      <dt>Submitted</dt><dd>{{ sub.submitted_on }}{% if sub.days_late %} ({{ sub.days_late }} day{{ '' if sub.days_late == 1 else 's' }} late, {{ sub.penalty_pct }}% penalty){% else %} (on time){% endif %}</dd>
+      <dt>Grade</dt><dd>{% if sub.status == 'Graded' and show_grade %}{{ fmt(sub.final_score) }} / {{ a.max_points }}{% elif sub.status == 'Graded' %}Grade pending release{% else %}Not graded yet{% endif %}</dd></dl>
+    <p class="body">{{ sub.body }}</p>
+    <p><a href="/submissions/{{ sub.id }}">Open submission #{{ sub.id }}</a></p>
+  {% else %}<p class="muted">You have not submitted yet.</p>{% endif %}
+  {% if can_submit %}
+  <form class="form" method="post" action="/assignments/{{ a.id }}/submit">
+    <label>{{ 'Replace my submission' if sub else 'Your answer' }} <textarea name="body" rows="5" required></textarea></label>
+    <button class="btn">{{ 'Resubmit' if sub else 'Submit' }}</button>
+  </form>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

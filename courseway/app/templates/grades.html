@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}My grades{% endblock %}
+{% block body %}
+<h1>My grades</h1>
+{% for r in rows %}
+<section class="card">
+  <h2><span class="code">{{ r.course.code }}</span> {{ r.course.title }}</h2>
+  <p class="big">Course grade: <strong>{{ fmt(r.grade.pct) }}%</strong> <span class="badge">{{ r.grade.letter }}</span> <span class="muted">({{ fmt(r.grade.earned) }} of {{ r.grade.possible }} points)</span></p>
+  <table><thead><tr><th>Item</th><th>Type</th><th>Earned</th><th>Possible</th></tr></thead><tbody>
+  {% for i in r.grade['items'] %}<tr><td>{{ i.title }}</td><td>{{ i.kind }}</td><td>{{ fmt(i.earned) if i.earned is not none else 'Missing' }}</td><td>{{ i.possible }}</td></tr>{% endfor %}
+  </tbody></table>
+  <h3>All assignments</h3>
+  <table><thead><tr><th>Assignment</th><th>Due</th><th>Status</th><th>Score</th></tr></thead><tbody>
+  {% for s in r.subs %}<tr><td>{{ s.title }}</td><td>{{ s.due_date }}</td><td>{{ s.status or 'Not submitted' }}{% if s.days_late %} ({{ s.days_late }} d late){% endif %}</td>
+    <td>{% if s.status == 'Graded' and visible(s) %}{{ fmt(s.final_score) }} / {{ s.max_points }}{% elif s.status == 'Graded' %}Pending release{% else %}-{% endif %}</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+{% else %}<p class="muted">You are not enrolled in any course.</p>{% endfor %}
+{% endblock %}
