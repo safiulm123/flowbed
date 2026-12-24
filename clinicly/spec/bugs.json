@@ -1,0 +1,397 @@
+[
+  {
+    "id": "BK01",
+    "flow": "booking",
+    "stage": "book",
+    "title": "A cancelled appointment still blocks its slot",
+    "description": "When an appointment is cancelled its time slot should become free again, but the slot stays taken, so nobody can book it",
+    "roles_involved": [
+      "priya"
+    ],
+    "trigger_steps": [
+      "Dr. Grey 2026-05-06 10:00 held appointment #6, which is Cancelled",
+      "priya books Dr. Grey on 2026-05-06 at 10:00"
+    ],
+    "correct_behaviour": "The booking succeeds (status Booked) and the slot shows as taken by priya",
+    "observable_symptoms": [
+      "422 This slot is already taken",
+      "schedule shows 10:00 as taken although its only appointment is Cancelled"
+    ],
+    "detectable_via": "schedule page vs appointment statuses",
+    "difficulty": "needs state comparison",
+    "family": "state",
+    "keywords": [
+      "cancelled",
+      "slot",
+      "free",
+      "taken",
+      "release",
+      "availability",
+      "book"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "BK02",
+    "flow": "booking",
+    "stage": "book",
+    "title": "Weekend appointments can be booked",
+    "description": "The clinic is open Monday to Friday, but a booking on a Saturday or Sunday is accepted",
+    "roles_involved": [
+      "pat"
+    ],
+    "trigger_steps": [
+      "pat opens New appointment",
+      "pat books Dr. Grey on Saturday 2026-05-09 at 10:00"
+    ],
+    "correct_behaviour": "422 The clinic is closed on weekends",
+    "observable_symptoms": [
+      "appointment #17 Booked on 2026-05-09 (a Saturday)"
+    ],
+    "detectable_via": "date validation",
+    "difficulty": "single action",
+    "family": "validation",
+    "keywords": [
+      "weekend",
+      "saturday",
+      "sunday",
+      "closed",
+      "weekday",
+      "date"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "BK03",
+    "flow": "booking",
+    "stage": "book",
+    "title": "A patient can be booked with two doctors at the same time",
+    "description": "A patient who already has an active appointment at a date and time can book another doctor at exactly that date and time",
+    "roles_involved": [
+      "quinn"
+    ],
+    "trigger_steps": [
+      "quinn has Dr. Lin on 2026-05-07 at 09:30 (Booked)",
+      "quinn books Dr. Grey on 2026-05-07 at 09:30"
+    ],
+    "correct_behaviour": "422 You already have an appointment at that time",
+    "observable_symptoms": [
+      "quinn holds two Booked appointments at 2026-05-07 09:30"
+    ],
+    "detectable_via": "patient's appointment list",
+    "difficulty": "needs state comparison",
+    "family": "validation",
+    "keywords": [
+      "double",
+      "overlap",
+      "same time",
+      "conflict",
+      "patient",
+      "two doctors"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "CN01",
+    "flow": "cancellation",
+    "stage": "cancel",
+    "title": "Late-cancellation fee skipped for tomorrow's appointment",
+    "description": "A patient who cancels an appointment for today or tomorrow owes a 25.00 fee, but cancelling tomorrow's appointment charges nothing",
+    "roles_involved": [
+      "pat"
+    ],
+    "trigger_steps": [
+      "pat opens appointment #5 (Dr. Lin, 2026-05-05, tomorrow)",
+      "pat presses Cancel appointment"
+    ],
+    "correct_behaviour": "Status Cancelled and a Late cancellation invoice of 25.00 for pat",
+    "observable_symptoms": [
+      "Cancelled with no invoice; message has no fee"
+    ],
+    "detectable_via": "invoices list after cancel",
+    "difficulty": "needs state comparison",
+    "family": "boundary",
+    "keywords": [
+      "late",
+      "cancellation",
+      "fee",
+      "tomorrow",
+      "24 hours",
+      "charge",
+      "invoice"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "RS01",
+    "flow": "cancellation",
+    "stage": "reschedule",
+    "title": "Patients can reschedule within two days of the visit",
+    "description": "Patients may reschedule only appointments that are at least two days away; tomorrow's appointment can be moved anyway, dodging the late-cancellation fee",
+    "roles_involved": [
+      "pat"
+    ],
+    "trigger_steps": [
+      "pat's appointment #5 is 2026-05-05 (tomorrow); the Reschedule form is not shown",
+      "pat POSTs /appointments/5/reschedule with date 2026-05-13, time 10:00"
+    ],
+    "correct_behaviour": "422 Appointments within 2 days can no longer be rescheduled online",
+    "observable_symptoms": [
+      "appointment #5 moved to 2026-05-13 10:00"
+    ],
+    "detectable_via": "appointment date after reschedule",
+    "difficulty": "needs direct request",
+    "family": "boundary",
+    "keywords": [
+      "reschedule",
+      "move",
+      "two days",
+      "notice",
+      "tomorrow",
+      "window"
+    ],
+    "implementation_notes": "The Reschedule form is hidden within 2 days in both modes; the bug is reached by POST"
+  },
+  {
+    "id": "CI01",
+    "flow": "visit",
+    "stage": "check in",
+    "title": "Front desk can check in a future appointment",
+    "description": "Check-in is only for appointments dated today, but a later appointment can be checked in",
+    "roles_involved": [
+      "rita"
+    ],
+    "trigger_steps": [
+      "rita opens appointment #7 (quinn, Dr. Lin, 2026-05-07)",
+      "rita POSTs Check in"
+    ],
+    "correct_behaviour": "422 Only today's appointments can be checked in; the button is not shown",
+    "observable_symptoms": [
+      "appointment #7 Checked in three days early"
+    ],
+    "detectable_via": "direct POST to check-in",
+    "difficulty": "needs direct request",
+    "family": "state",
+    "keywords": [
+      "check in",
+      "arrival",
+      "today",
+      "future",
+      "early",
+      "waiting room"
+    ],
+    "implementation_notes": "The Check in button is shown only for today's appointments in both modes; the bug is reached by POST /appointments/7/checkin"
+  },
+  {
+    "id": "NS01",
+    "flow": "booking",
+    "stage": "book",
+    "title": "No-show booking block is not applied",
+    "description": "Patients with 2 or more no-shows must book through the front desk, but peter (2 no-shows) can still book online",
+    "roles_involved": [
+      "peter"
+    ],
+    "trigger_steps": [
+      "peter (2 No-show appointments) opens New appointment",
+      "peter books Dr. Grey on 2026-05-12 at 10:00"
+    ],
+    "correct_behaviour": "422 Online booking is blocked after 2 no-shows. Please call the front desk",
+    "observable_symptoms": [
+      "peter's appointment Booked"
+    ],
+    "detectable_via": "booking as a blocked patient",
+    "difficulty": "needs state comparison",
+    "family": "boundary",
+    "keywords": [
+      "no-show",
+      "block",
+      "missed",
+      "threshold",
+      "online booking",
+      "front desk"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "VS01",
+    "flow": "visit",
+    "stage": "complete",
+    "title": "A doctor can complete another doctor's visit",
+    "description": "Only the appointment's own doctor may complete the visit, but any doctor can complete it by POST",
+    "roles_involved": [
+      "grey"
+    ],
+    "trigger_steps": [
+      "paula is Checked in for Dr. Hart (#3)",
+      "grey POSTs Complete visit for #3 with a note"
+    ],
+    "correct_behaviour": "403 Only Dr. Hugo Hart can complete this visit; grey cannot open #3",
+    "observable_symptoms": [
+      "#3 Completed by Dr. Grey; invoice created"
+    ],
+    "detectable_via": "direct POST by the wrong doctor",
+    "difficulty": "needs two roles",
+    "family": "permission",
+    "keywords": [
+      "doctor",
+      "complete",
+      "visit",
+      "other doctor",
+      "permission",
+      "notes"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "BL01",
+    "flow": "billing",
+    "stage": "visit invoice",
+    "title": "Plus plan copay cap is not applied",
+    "description": "Plus plan patients pay 15% of the visit fee capped at 15.00; the cap is ignored",
+    "roles_involved": [
+      "hart",
+      "paula"
+    ],
+    "trigger_steps": [
+      "paula (Plus) is Checked in for Dr. Hart (fee 150.00)",
+      "hart completes the visit"
+    ],
+    "correct_behaviour": "Invoice for paula of 15.00",
+    "observable_symptoms": [
+      "Invoice of 22.50"
+    ],
+    "detectable_via": "invoice amount vs plan rules",
+    "difficulty": "needs calculation",
+    "family": "calculation",
+    "keywords": [
+      "copay",
+      "cap",
+      "plus",
+      "plan",
+      "insurance",
+      "invoice",
+      "amount"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "BL02",
+    "flow": "billing",
+    "stage": "payment",
+    "title": "Overpayment of an invoice is accepted",
+    "description": "A payment larger than the outstanding amount is recorded, so the invoice shows a negative balance",
+    "roles_involved": [
+      "rita"
+    ],
+    "trigger_steps": [
+      "quinn's invoice #2 has 15.00 outstanding",
+      "rita records a payment of 20.00"
+    ],
+    "correct_behaviour": "422 Payment cannot exceed the outstanding 15.00",
+    "observable_symptoms": [
+      "Invoice #2 Paid with 20.00 paid and -5.00 outstanding"
+    ],
+    "detectable_via": "invoice balance",
+    "difficulty": "single action",
+    "family": "validation",
+    "keywords": [
+      "payment",
+      "overpay",
+      "outstanding",
+      "balance",
+      "negative",
+      "invoice"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "RX01",
+    "flow": "prescriptions",
+    "stage": "refill request",
+    "title": "Refill can be requested with no refills left",
+    "description": "A prescription with 0 refills left accepts a refill request, and approving it drives refills left to -1",
+    "roles_involved": [
+      "pat",
+      "grey"
+    ],
+    "trigger_steps": [
+      "pat's Amoxicillin (#1) has 0 refills left",
+      "pat POSTs Request refill for #1"
+    ],
+    "correct_behaviour": "422 No refills left on this prescription; the button is not shown",
+    "observable_symptoms": [
+      "Pending refill request for #1; after grey approves, refills left -1"
+    ],
+    "detectable_via": "direct POST, refill counter",
+    "difficulty": "needs direct request",
+    "family": "boundary",
+    "keywords": [
+      "refill",
+      "zero",
+      "remaining",
+      "prescription",
+      "negative",
+      "request"
+    ],
+    "implementation_notes": "The Request refill button is hidden at 0 refills in both modes"
+  },
+  {
+    "id": "RX02",
+    "flow": "prescriptions",
+    "stage": "refill request",
+    "title": "Expired prescription can be refilled",
+    "description": "Prescriptions expire 180 days after issue; an expired one still accepts refill requests",
+    "roles_involved": [
+      "priya"
+    ],
+    "trigger_steps": [
+      "priya's Metformin (#3) was issued 2025-10-01 and expired 2026-03-30",
+      "priya presses Request refill"
+    ],
+    "correct_behaviour": "422 This prescription expired on 2026-03-30",
+    "observable_symptoms": [
+      "Pending refill request for #3"
+    ],
+    "detectable_via": "expiry date vs refill request",
+    "difficulty": "needs calculation",
+    "family": "boundary",
+    "keywords": [
+      "expired",
+      "expiry",
+      "180 days",
+      "refill",
+      "prescription",
+      "date"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "PV01",
+    "flow": "privacy",
+    "stage": "view appointment",
+    "title": "Patients can open other patients' appointments",
+    "description": "A patient can open any appointment page by its address and read another patient's reason and visit notes",
+    "roles_involved": [
+      "pat"
+    ],
+    "trigger_steps": [
+      "pat opens /appointments/7 (quinn's appointment)"
+    ],
+    "correct_behaviour": "403 You can only view your own appointments",
+    "observable_symptoms": [
+      "page shows quinn's appointment: Mole check"
+    ],
+    "detectable_via": "URL change to another record id",
+    "difficulty": "needs direct request",
+    "family": "permission",
+    "keywords": [
+      "privacy",
+      "idor",
+      "other patient",
+      "appointment",
+      "url",
+      "access"
+    ],
+    "implementation_notes": ""
+  }
+]

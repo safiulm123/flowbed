@@ -1,0 +1,11 @@
+{{define "title"}}Sign in{{end}}
+{{define "anon"}}
+<form class="card login" method="post" action="/login{{if .next}}?next={{.next}}{{end}}">
+  <p class="brand">Clini<span>cly</span></p>
+  <h1>Sign in</h1>
+  {{if .error}}<p class="flash err" role="alert">{{.error}}</p>{{end}}
+  <label>Username <input name="username" autocomplete="username" required></label>
+  <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+  <button class="btn">Sign in</button>
+</form>
+{{end}}

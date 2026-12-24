@@ -1,0 +1,5 @@
+<table><thead><tr><th>#</th><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Nights</th><th>Total</th><th>Status</th></tr></thead><tbody>
+<% rows.each do |r| %><tr><td><a href="/reservations/<%= r["id"] %>">#<%= r["id"] %></a></td><td><%= r["guest_name"] %></td><td><%= r["room_type"] %> <%= r["room_number"] %></td>
+<td><%= r["check_in"] %></td><td><%= r["check_out"] %></td><td><%= r["nights"] %></td><td><%= money(r["total_cents"]) %></td><td><span class="badge"><%= r["status"] %></span></td></tr>
+<% end %><% if rows.empty? %><tr><td colspan="8" class="muted">No reservations.</td></tr><% end %>
+</tbody></table>

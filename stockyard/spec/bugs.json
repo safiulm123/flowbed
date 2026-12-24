@@ -1,0 +1,394 @@
+[
+  {
+    "id": "RC01",
+    "flow": "receiving",
+    "stage": "receive",
+    "title": "Over-receipt is accepted",
+    "description": "Receiving more than the quantity still expected on an inbound line is accepted",
+    "roles_involved": [
+      "rex"
+    ],
+    "trigger_steps": [
+      "Inbound #1 expects 40 BLT-100, none received yet",
+      "rex receives 45 BLT-100 into B-01"
+    ],
+    "correct_behaviour": "422 Only 40 more BLT-100 are expected on this line",
+    "observable_symptoms": [
+      "line shows 45 of 40 received; B-01 holds 95"
+    ],
+    "detectable_via": "received vs expected",
+    "difficulty": "single action",
+    "family": "validation",
+    "keywords": [
+      "over receipt",
+      "receive",
+      "expected",
+      "quantity",
+      "inbound",
+      "excess"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "RC02",
+    "flow": "receiving",
+    "stage": "receive",
+    "title": "Inbound marked Received while lines are still open",
+    "description": "An inbound shipment becomes Received as soon as one line is complete, even though other lines still expect goods",
+    "roles_involved": [
+      "rex"
+    ],
+    "trigger_steps": [
+      "Inbound #1 expects 40 BLT-100 and 60 NUT-200",
+      "rex receives all 40 BLT-100"
+    ],
+    "correct_behaviour": "Inbound #1 is Partially received; NUT-200 still expects 60",
+    "observable_symptoms": [
+      "Inbound #1 Received with NUT-200 at 0 of 60"
+    ],
+    "detectable_via": "inbound status vs its lines",
+    "difficulty": "needs state comparison",
+    "family": "state",
+    "keywords": [
+      "inbound",
+      "status",
+      "received",
+      "partially",
+      "lines",
+      "complete"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "AL01",
+    "flow": "orders",
+    "stage": "allocate",
+    "title": "Quarantined stock is counted as available",
+    "description": "Stock in the Quarantine bin cannot be picked, but allocation counts it as available",
+    "roles_involved": [
+      "sam"
+    ],
+    "trigger_steps": [
+      "NUT-200: 12 in A-02, 10 in Q-01 (Quarantine)",
+      "sam allocates order #5 (20 NUT-200)"
+    ],
+    "correct_behaviour": "422 Short: NUT-200 needs 20, available 12",
+    "observable_symptoms": [
+      "order #5 Allocated; NUT-200 available -8"
+    ],
+    "detectable_via": "available stock per product",
+    "difficulty": "needs state comparison",
+    "family": "calculation",
+    "keywords": [
+      "quarantine",
+      "available",
+      "allocate",
+      "stock",
+      "zone",
+      "short"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "AL02",
+    "flow": "orders",
+    "stage": "allocate",
+    "title": "Stock already allocated is allocated again",
+    "description": "Available stock should be on-hand minus what other open orders have allocated; allocation uses on-hand only, so two orders reserve the same units",
+    "roles_involved": [
+      "sam"
+    ],
+    "trigger_steps": [
+      "SCR-400: 40 on hand, 30 allocated to order #2 (available 10)",
+      "sam allocates order #6 (20 SCR-400)"
+    ],
+    "correct_behaviour": "422 Short: SCR-400 needs 20, available 10",
+    "observable_symptoms": [
+      "order #6 Allocated; SCR-400 available -10"
+    ],
+    "detectable_via": "available vs allocations",
+    "difficulty": "needs state comparison",
+    "family": "calculation",
+    "keywords": [
+      "allocation",
+      "double",
+      "reserved",
+      "available",
+      "on hand",
+      "oversell"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "AL03",
+    "flow": "orders",
+    "stage": "cancel",
+    "title": "Cancelled order keeps its stock reserved",
+    "description": "Cancelling an Allocated order should release its allocation, but the units stay reserved",
+    "roles_involved": [
+      "sam"
+    ],
+    "trigger_steps": [
+      "order #3 has 50 HNG-600 allocated; HNG-600 on hand 100",
+      "sam cancels order #3",
+      "sam allocates order #4 (80 HNG-600)"
+    ],
+    "correct_behaviour": "order #4 Allocated; HNG-600 available 20",
+    "observable_symptoms": [
+      "422 Short: HNG-600 needs 80, available 50"
+    ],
+    "detectable_via": "available after cancel",
+    "difficulty": "needs state comparison",
+    "family": "state",
+    "keywords": [
+      "cancel",
+      "release",
+      "allocation",
+      "reserved",
+      "available",
+      "order"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "PK01",
+    "flow": "picking",
+    "stage": "pick",
+    "title": "Picker can pick more than the line ordered",
+    "description": "A pick quantity above the line's remaining quantity is accepted, so more goods leave the bin than were ordered",
+    "roles_involved": [
+      "pia"
+    ],
+    "trigger_steps": [
+      "order #2 line SCR-400: 30 ordered, 0 picked; A-01 holds 40",
+      "pia picks 35 SCR-400 from A-01"
+    ],
+    "correct_behaviour": "422 Only 30 more SCR-400 are needed on this line",
+    "observable_symptoms": [
+      "line shows 35 of 30 picked; A-01 holds 5"
+    ],
+    "detectable_via": "picked vs ordered",
+    "difficulty": "single action",
+    "family": "validation",
+    "keywords": [
+      "over pick",
+      "pick",
+      "quantity",
+      "line",
+      "remaining",
+      "bin"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "PK02",
+    "flow": "picking",
+    "stage": "ship",
+    "title": "Order ships before every line is picked",
+    "description": "An order can be shipped only when every line is fully picked; it ships with an unpicked line",
+    "roles_involved": [
+      "pia"
+    ],
+    "trigger_steps": [
+      "order #2: BLT-100 10 of 10 picked, SCR-400 0 of 30 picked",
+      "pia POSTs Ship order for #2"
+    ],
+    "correct_behaviour": "422 Not every line is picked: SCR-400 0 of 30; the button is not shown",
+    "observable_symptoms": [
+      "order #2 Shipped with SCR-400 unpicked"
+    ],
+    "detectable_via": "order status vs lines",
+    "difficulty": "needs direct request",
+    "family": "state",
+    "keywords": [
+      "ship",
+      "partial",
+      "picked",
+      "lines",
+      "complete",
+      "order status"
+    ],
+    "implementation_notes": "The Ship order button is shown only when every line is picked in both modes"
+  },
+  {
+    "id": "TR01",
+    "flow": "inventory",
+    "stage": "transfer",
+    "title": "Transfer can take a bin below zero",
+    "description": "A transfer of more units than the source bin holds is accepted, leaving negative stock",
+    "roles_involved": [
+      "rex"
+    ],
+    "trigger_steps": [
+      "A-01 holds 30 BLT-100",
+      "rex transfers 60 BLT-100 from A-01 to A-02"
+    ],
+    "correct_behaviour": "422 A-01 holds only 30 BLT-100",
+    "observable_symptoms": [
+      "A-01 shows -30 BLT-100"
+    ],
+    "detectable_via": "bin quantities",
+    "difficulty": "single action",
+    "family": "validation",
+    "keywords": [
+      "transfer",
+      "negative",
+      "stock",
+      "bin",
+      "move",
+      "quantity"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "CC01",
+    "flow": "inventory",
+    "stage": "cycle count",
+    "title": "Large shrinkage is applied without approval",
+    "description": "Count variances of at most 2 units either way are applied at once; bigger ones wait for a manager. A large negative variance is applied at once",
+    "roles_involved": [
+      "rex"
+    ],
+    "trigger_steps": [
+      "A-03 holds 10 WSH-300",
+      "rex counts 0 WSH-300 in A-03 (variance -10)"
+    ],
+    "correct_behaviour": "Adjustment Pending manager approval; A-03 still holds 10",
+    "observable_symptoms": [
+      "Adjustment Applied; A-03 holds 0"
+    ],
+    "detectable_via": "adjustment status vs variance",
+    "difficulty": "needs calculation",
+    "family": "boundary",
+    "keywords": [
+      "cycle count",
+      "variance",
+      "shrinkage",
+      "approval",
+      "threshold",
+      "negative",
+      "adjustment"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "CC02",
+    "flow": "inventory",
+    "stage": "approve adjustment",
+    "title": "Clerk can approve their own count adjustment",
+    "description": "Only a manager may approve a Pending adjustment; the clerk who counted can approve it by POST",
+    "roles_involved": [
+      "rex"
+    ],
+    "trigger_steps": [
+      "adjustment #1 (ANC-500 in B-02, 100 \u2192 95) is Pending, counted by rex",
+      "rex POSTs Approve for adjustment #1"
+    ],
+    "correct_behaviour": "403 Only a manager can approve adjustments; no buttons for rex",
+    "observable_symptoms": [
+      "adjustment #1 Approved by rex; B-02 holds 95"
+    ],
+    "detectable_via": "direct POST by the counter",
+    "difficulty": "needs direct request",
+    "family": "permission",
+    "keywords": [
+      "approve",
+      "adjustment",
+      "segregation of duties",
+      "clerk",
+      "manager",
+      "permission"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "RT01",
+    "flow": "returns",
+    "stage": "create return",
+    "title": "Return of more than was shipped is accepted",
+    "description": "A return quantity is at most the shipped quantity minus what was already returned; a bigger return is accepted",
+    "roles_involved": [
+      "sam"
+    ],
+    "trigger_steps": [
+      "order #1 shipped 5 NUT-200",
+      "sam creates a return of 6 NUT-200 for order #1"
+    ],
+    "correct_behaviour": "422 At most 5 NUT-200 can be returned",
+    "observable_symptoms": [
+      "return of 6 accepted; Q-01 NUT-200 goes from 10 to 16"
+    ],
+    "detectable_via": "return vs shipped",
+    "difficulty": "single action",
+    "family": "validation",
+    "keywords": [
+      "return",
+      "rma",
+      "quantity",
+      "shipped",
+      "excess",
+      "refund"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "RT02",
+    "flow": "returns",
+    "stage": "create return",
+    "title": "Returned goods skip quarantine",
+    "description": "Returned goods must go to the Quarantine bin Q-01 until a manager decides; they are put straight back into pick bin A-01 and become available",
+    "roles_involved": [
+      "sam"
+    ],
+    "trigger_steps": [
+      "order #1 shipped 10 BLT-100",
+      "sam creates a return of 2 BLT-100"
+    ],
+    "correct_behaviour": "Q-01 holds 2 BLT-100; A-01 stays at 30; available unchanged",
+    "observable_symptoms": [
+      "A-01 holds 32 BLT-100; nothing in Q-01"
+    ],
+    "detectable_via": "bin quantities after a return",
+    "difficulty": "needs state comparison",
+    "family": "state",
+    "keywords": [
+      "return",
+      "quarantine",
+      "inspection",
+      "restock",
+      "available",
+      "bin"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "RO01",
+    "flow": "inventory",
+    "stage": "reorder",
+    "title": "Item at exactly its reorder point is not flagged",
+    "description": "Products whose available stock is at or below the reorder point should be on the Reorder needed list; one exactly at the point is missing",
+    "roles_involved": [
+      "mona"
+    ],
+    "trigger_steps": [
+      "WSH-300 available 10, reorder point 10",
+      "mona opens the dashboard"
+    ],
+    "correct_behaviour": "WSH-300 is listed under Reorder needed",
+    "observable_symptoms": [
+      "WSH-300 not listed"
+    ],
+    "detectable_via": "dashboard list vs stock",
+    "difficulty": "needs state comparison",
+    "family": "boundary",
+    "keywords": [
+      "reorder",
+      "point",
+      "low stock",
+      "threshold",
+      "dashboard",
+      "alert"
+    ],
+    "implementation_notes": ""
+  }
+]

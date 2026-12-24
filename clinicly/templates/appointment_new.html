@@ -1,0 +1,17 @@
+{{define "title"}}New appointment{{end}}
+{{define "body"}}
+<p class="crumbs"><a href="/appointments">Appointments</a> / New</p>
+<h1>New appointment</h1>
+{{if .blocked}}<p class="flash err" role="alert">Online booking is blocked after 2 no-shows. Please call the front desk.</p>{{end}}
+<form class="card form" method="post" action="/appointments/new">
+  {{if ne .me.Role "patient"}}<label>Patient <select name="patient_id" required><option value="">Choose a patient</option>
+    {{range .patients}}<option value="{{.id}}">{{.name}}</option>{{end}}</select></label>{{end}}
+  <label>Doctor <select name="doctor_id" required><option value="">Choose a doctor</option>
+    {{$d := .doctor_id}}{{range .doctors}}<option value="{{.id}}"{{if eq2 .id $d}} selected{{end}}>{{.name}} ({{.specialty}}, fee {{money .fee_cents}})</option>{{end}}</select></label>
+  <label>Date <input type="date" name="date" value="{{.date}}" required></label>
+  <label>Time <select name="time" required>{{$t := .time}}{{range slots}}<option{{if eq . $t}} selected{{end}}>{{.}}</option>{{end}}</select></label>
+  <label>Reason for visit <input name="reason" required></label>
+  <button class="btn">Book appointment</button>
+  <p class="muted">Free times for each doctor are on the <a href="/schedule">Schedule</a> page.</p>
+</form>
+{{end}}

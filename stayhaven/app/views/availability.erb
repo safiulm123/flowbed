@@ -1,0 +1,12 @@
+<h1>Availability</h1>
+<form class="card form inline-form" method="get" action="/availability">
+  <label>Check-in <input type="date" name="check_in" value="<%= ci %>" required></label>
+  <label>Check-out <input type="date" name="check_out" value="<%= co %>" required></label>
+  <button class="btn">Check availability</button>
+</form>
+<% if error %><p class="flash err" role="alert"><%= error %></p><% end %>
+<% if rows %><section class="card"><h2><%= ci %> to <%= co %></h2>
+<table><thead><tr><th>Room type</th><th>Sleeps</th><th>Rooms free</th><th>Nights</th><th>Room total</th><th>Long-stay discount</th><th>Price</th></tr></thead><tbody>
+<% rows.each do |r| %><tr><td><%= r[:type] %></td><td><%= r[:capacity] %></td><td><%= r[:free] %></td><td><%= r[:quote][:nights].map { |n| n[:date].strftime("%a %d") }.join(", ") %></td>
+<td><%= money(r[:quote][:room_total]) %></td><td><%= money(r[:quote][:long_stay]) %></td><td><%= money(r[:quote][:total]) %></td></tr><% end %>
+</tbody></table></section><% end %>

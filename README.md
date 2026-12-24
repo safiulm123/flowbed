@@ -16,3 +16,13 @@ The servers listen on all network interfaces, with public test passwords and an 
 
 ## Courseway (second test bed)
 An online learning portal with 15 switchable logic bugs, unrelated to the FlowBed flows. See `courseway/README.md`.
+
+## More test beds
+Each one is self-contained in its own folder, with 13 switchable logic bugs, a fixed clock, `/__reset`, a truth
+oracle, an app brief (`README_APP.md`), a tester guide (`TEST_GUIDE.md`, `spec/bugs.json`) and a selfcheck.
+
+| App | Domain | Stack | Port | Selfcheck |
+|---|---|---|---|---|
+| `clinicly/` | Clinic appointments, visits, prescriptions, copay billing | Go (net/http, html/template, SQLite) | 4301 | `go run . selfcheck` |
+| `stayhaven/` | Hotel bookings, deposits, refunds, check-in/out, housekeeping, loyalty | Ruby (Sinatra, ERB, SQLite) | 4401 | `bundle exec ruby selfcheck.rb` |
+| `stockyard/` | Warehouse receiving, allocation, picking, counts, returns | Java (JDK HttpServer, SQLite JDBC) | 4501 | `./run.sh --selfcheck` |

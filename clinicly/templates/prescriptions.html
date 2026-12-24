@@ -1,0 +1,14 @@
+{{define "title"}}Prescriptions{{end}}
+{{define "body"}}
+<h1>Prescriptions</h1>
+<section class="card"><table><thead><tr><th>#</th><th>Drug</th><th>Patient</th><th>Doctor</th><th>Issued</th><th>Expires</th><th>Refills left</th><th>Last request</th><th>Action</th></tr></thead><tbody>
+{{range .rows}}<tr><td>#{{.id}}</td><td>{{.drug}}</td><td>{{.patient_name}}</td><td>{{.doctor_name}}</td><td>{{.issued_on}}</td><td>{{.expires}}{{if .expired}} <span class="badge">Expired</span>{{end}}</td><td>{{.refills_left}}</td><td>{{or .last_request "-"}}</td>
+  <td>{{if .can_request}}<form method="post" action="/prescriptions/{{.id}}/refill"><button class="btn small">Request refill of {{.drug}}</button></form>{{end}}</td></tr>
+{{else}}<tr><td colspan="9" class="muted">No prescriptions.</td></tr>{{end}}</tbody></table></section>
+{{if .requests}}<section class="card"><h2>Refill requests</h2>
+<table><thead><tr><th>#</th><th>Drug</th><th>Patient</th><th>Requested</th><th>Refills left</th><th>Status</th><th>Action</th></tr></thead><tbody>
+{{$me := .me}}{{range .requests}}<tr><td>#{{.id}}</td><td>{{.drug}}</td><td>{{.patient_name}}</td><td>{{.requested_on}}</td><td>{{.refills_left}}</td><td><span class="badge">{{.status}}</span></td>
+  <td>{{if and (eq .status "Pending") (eq $me.Role "doctor")}}<form class="inline" method="post" action="/refills/{{.id}}/approve"><button class="btn small">Approve refill for {{.patient_name}}</button></form>
+  <form class="inline" method="post" action="/refills/{{.id}}/deny"><button class="btn small ghost">Deny refill for {{.patient_name}}</button></form>{{end}}</td></tr>{{end}}
+</tbody></table></section>{{end}}
+{{end}}

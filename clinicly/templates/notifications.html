@@ -1,0 +1,2 @@
+{{define "title"}}Notifications{{end}}
+{{define "body"}}<h1>Notifications</h1><section class="card"><ul class="feed">{{range .rows}}<li>{{.created_on}}: {{.message}}</li>{{else}}<li class="muted">No notifications.</li>{{end}}</ul></section>{{end}}

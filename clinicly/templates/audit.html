@@ -1,0 +1,4 @@
+{{define "title"}}Audit log{{end}}
+{{define "body"}}<h1>Audit log</h1><section class="card"><table><thead><tr><th>#</th><th>Date</th><th>Who</th><th>Action</th><th>Record</th><th>Before</th><th>After</th></tr></thead><tbody>
+{{range .rows}}<tr><td>{{.id}}</td><td>{{.created_on}}</td><td>{{.name}}</td><td>{{.action}}</td><td>{{.entity}} #{{.entity_id}}</td><td><code>{{.before}}</code></td><td><code>{{.after}}</code></td></tr>{{else}}<tr><td colspan="7" class="muted">Empty.</td></tr>{{end}}
+</tbody></table></section>{{end}}

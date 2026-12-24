@@ -1,0 +1,11 @@
+{{define "title"}}Invoice #{{.inv.id}}{{end}}
+{{define "body"}}
+<p class="crumbs"><a href="/invoices">Invoices</a> / #{{.inv.id}}</p>
+<h1>Invoice #{{.inv.id}} <span class="badge">{{.inv.status}}</span></h1>
+<section class="card"><dl><dt>Patient</dt><dd>{{.inv.patient_name}}</dd><dt>Kind</dt><dd>{{.inv.kind}}</dd>
+  {{if .inv.appointment_id}}<dt>Appointment</dt><dd><a href="/appointments/{{.inv.appointment_id}}">#{{.inv.appointment_id}}</a></dd>{{end}}
+  <dt>Amount</dt><dd>{{money .inv.amount_cents}}</dd><dt>Paid</dt><dd>{{money .inv.paid_cents}}</dd><dt>Outstanding</dt><dd>{{money .inv.outstanding}}</dd><dt>Created</dt><dd>{{.inv.created_on}}</dd></dl></section>
+{{if .can_pay}}<form class="card form" method="post" action="/invoices/{{.inv.id}}/pay"><h2>Record payment</h2>
+  <label>Amount <input name="amount" inputmode="decimal" required></label><button class="btn">Record payment</button></form>{{end}}
+<section class="card"><h2>Payments</h2><ul class="feed">{{range .payments}}<li>{{.paid_on}}: {{money .amount_cents}} recorded by {{.name}}</li>{{else}}<li class="muted">No payments yet.</li>{{end}}</ul></section>
+{{end}}

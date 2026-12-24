@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= @title %> · Stayhaven</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<% if me %>
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="/">Stay<span>haven</span></a>
+    <nav aria-label="Main">
+      <a href="/">Dashboard</a>
+      <% if me["role"] != "housekeeping" %><a href="/reservations">Reservations</a><a href="/availability">Availability</a><% end %>
+      <a href="/rooms">Rooms</a>
+      <a href="/notifications">Notifications <span class="pill"><%= db.get_first_value("SELECT COUNT(*) FROM notifications WHERE user_id=?", [me["id"]]) %></span></a>
+      <% if me["role"] == "admin" %><a href="/audit">Audit log</a><% end %>
+    </nav>
+    <div class="who">
+      <div><strong><%= me["name"] %></strong></div>
+      <div class="muted"><%= me["role"] %> · today <%= DB.today.iso8601 %></div>
+      <% if me["role"] == "guest" %><div class="muted">Loyalty points: <%= me["points"] %></div><% end %>
+      <form method="post" action="/logout"><button class="link">Sign out</button></form>
+    </div>
+  </aside>
+  <main class="main">
+    <% take_flash.each do |m| %><p class="flash" role="status"><%= m %></p><% end %>
+    <%== yield %>
+  </main>
+</div>
+<% else %>
+<main class="center"><%== yield %></main>
+<% end %>
+</body>
+</html>

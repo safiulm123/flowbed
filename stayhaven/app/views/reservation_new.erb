@@ -1,0 +1,13 @@
+<p class="crumbs"><a href="/reservations">Reservations</a> / New</p>
+<h1>New reservation</h1>
+<form class="card form" method="post" action="/reservations/new">
+  <% if me["role"] != "guest" %><label>Guest <select name="guest_id" required><option value="">Choose a guest</option>
+    <% guests.each do |g| %><option value="<%= g["id"] %>"><%= g["name"] %> (<%= g["points"] %> points)</option><% end %></select></label><% end %>
+  <label>Room type <select name="room_type" required><% rooms.each do |r| %><option value="<%= r["type"] %>"><%= r["type"] %> (sleeps <%= r["capacity"] %>, <%= money(r["rate_cents"]) %> per night)</option><% end %></select></label>
+  <label>Check-in <input type="date" name="check_in" required></label>
+  <label>Check-out <input type="date" name="check_out" required></label>
+  <label>Guests <input type="number" name="guests" min="1" value="1" required></label>
+  <label>Redeem loyalty points (steps of 100, 100 points = 1.00) <input type="number" name="redeem_points" min="0" step="100" value="0"></label>
+  <button class="btn">Book and pay deposit</button>
+  <p class="muted">A deposit of 20% of the total is paid at booking. Free cancellation up to 7 days before arrival; 3-6 days: half the deposit is refunded; later: no refund.</p>
+</form>

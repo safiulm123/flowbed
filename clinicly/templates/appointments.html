@@ -1,0 +1,8 @@
+{{define "title"}}Appointments{{end}}
+{{define "body"}}
+<h1>Appointments</h1>
+{{if or (eq .me.Role "patient") (eq .me.Role "reception") (eq .me.Role "admin")}}<p><a class="btn" href="/appointments/new">New appointment</a></p>{{end}}
+<section class="card"><table><thead><tr><th>#</th><th>Date</th><th>Time</th><th>Patient</th><th>Doctor</th><th>Reason</th><th>Status</th></tr></thead><tbody>
+{{range .rows}}<tr><td><a href="/appointments/{{.id}}">#{{.id}}</a></td><td>{{.date}}</td><td>{{.time}}</td><td>{{.patient_name}}</td><td>{{.doctor_name}}</td><td>{{.reason}}</td><td><span class="badge">{{.status}}</span></td></tr>
+{{else}}<tr><td colspan="7" class="muted">No appointments.</td></tr>{{end}}</tbody></table></section>
+{{end}}

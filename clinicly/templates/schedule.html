@@ -1,0 +1,9 @@
+{{define "title"}}Schedule{{end}}
+{{define "body"}}
+<h1>Schedule for {{.date}} ({{.weekday}})</h1>
+<form class="inline" method="get" action="/schedule"><label>Date <input type="date" name="date" value="{{.date}}"></label> <button class="btn small">Show</button></form>
+{{$date := .date}}{{$can := .can_book}}
+{{range .grid}}<section class="card"><h2>{{.doctor.name}} <span class="muted">{{.doctor.specialty}}</span></h2>
+  <ul class="slots">{{$doc := .doctor.id}}{{range .cells}}<li>{{if .Taken}}<span class="slot taken">{{.Time}} taken</span>{{else if $can}}<a class="slot free" href="/appointments/new?doctor={{$doc}}&amp;date={{$date}}&amp;time={{.Time}}">{{.Time}} free</a>{{else}}<span class="slot free">{{.Time}} free</span>{{end}}</li>{{end}}</ul>
+</section>{{end}}
+{{end}}

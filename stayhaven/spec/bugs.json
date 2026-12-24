@@ -1,0 +1,388 @@
+[
+  {
+    "id": "AV01",
+    "flow": "booking",
+    "stage": "availability",
+    "title": "Arrival on another guest's departure day is refused",
+    "description": "Stays are nights [check-in, check-out), so a room is free again on its check-out day; the availability check counts the departure day as occupied",
+    "roles_involved": [
+      "gina"
+    ],
+    "trigger_steps": [
+      "The only Suite (301) is occupied by gil until check-out 2026-07-18",
+      "gina books a Suite from 2026-07-18 to 2026-07-20"
+    ],
+    "correct_behaviour": "Confirmed in room 301 (back-to-back with gil's stay)",
+    "observable_symptoms": [
+      "422 No Suite room is free for those dates"
+    ],
+    "detectable_via": "availability vs existing stays",
+    "difficulty": "needs state comparison",
+    "family": "boundary",
+    "keywords": [
+      "back-to-back",
+      "checkout day",
+      "same day",
+      "overlap",
+      "availability",
+      "boundary",
+      "suite"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "AV02",
+    "flow": "booking",
+    "stage": "availability",
+    "title": "A stay that surrounds another one is double-booked",
+    "description": "The overlap check only looks at whether the new arrival falls inside an existing stay, so a booking that starts before and ends after an existing stay gets the same room",
+    "roles_involved": [
+      "gina"
+    ],
+    "trigger_steps": [
+      "gwen holds Suite 301 from 2026-07-20 to 2026-07-23",
+      "gina books a Suite from 2026-07-19 to 2026-07-24"
+    ],
+    "correct_behaviour": "422 No Suite room is free for those dates",
+    "observable_symptoms": [
+      "gina Confirmed in room 301 overlapping gwen's stay"
+    ],
+    "detectable_via": "room occupancy per night",
+    "difficulty": "needs state comparison",
+    "family": "validation",
+    "keywords": [
+      "double booking",
+      "overlap",
+      "contains",
+      "surround",
+      "availability",
+      "room"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "CP01",
+    "flow": "booking",
+    "stage": "book",
+    "title": "Room capacity is not enforced",
+    "description": "A Standard room sleeps at most 2 guests, but a booking for 3 guests is accepted",
+    "roles_involved": [
+      "gwen"
+    ],
+    "trigger_steps": [
+      "gwen books a Standard room 2026-07-27 to 2026-07-29 for 3 guests"
+    ],
+    "correct_behaviour": "422 A Standard room sleeps at most 2 guests",
+    "observable_symptoms": [
+      "Confirmed with 3 guests in a Standard room"
+    ],
+    "detectable_via": "guests vs capacity",
+    "difficulty": "single action",
+    "family": "validation",
+    "keywords": [
+      "capacity",
+      "guests",
+      "occupancy",
+      "max",
+      "sleeps",
+      "standard"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "PR01",
+    "flow": "pricing",
+    "stage": "quote",
+    "title": "Weekend surcharge is applied to the wrong nights",
+    "description": "Friday and Saturday nights cost 20% more; the price is computed for the nights shifted by one day (the check-out night is charged instead of the check-in night)",
+    "roles_involved": [
+      "gwen"
+    ],
+    "trigger_steps": [
+      "gwen books a Standard room from Thursday 2026-07-16 to Saturday 2026-07-18 (nights Thu, Fri)"
+    ],
+    "correct_behaviour": "Room total 220.00 (100.00 + 120.00)",
+    "observable_symptoms": [
+      "Room total 240.00; nightly breakdown lists Fri and Sat"
+    ],
+    "detectable_via": "nightly breakdown vs dates",
+    "difficulty": "needs calculation",
+    "family": "calculation",
+    "keywords": [
+      "weekend",
+      "surcharge",
+      "friday",
+      "saturday",
+      "nightly rate",
+      "price",
+      "off by one"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "PR02",
+    "flow": "pricing",
+    "stage": "quote",
+    "title": "7-night stay misses the long-stay discount",
+    "description": "Stays of 7 nights or more get 10% off the room total; exactly 7 nights gets no discount",
+    "roles_involved": [
+      "gwen"
+    ],
+    "trigger_steps": [
+      "gwen books a Standard room from 2026-07-27 to 2026-08-03 (7 nights)"
+    ],
+    "correct_behaviour": "Room total 740.00, long-stay discount 74.00, total 666.00",
+    "observable_symptoms": [
+      "No long-stay discount; total 740.00"
+    ],
+    "detectable_via": "price breakdown",
+    "difficulty": "needs calculation",
+    "family": "boundary",
+    "keywords": [
+      "long stay",
+      "discount",
+      "7 nights",
+      "week",
+      "threshold",
+      "price"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "CX01",
+    "flow": "cancellation",
+    "stage": "cancel",
+    "title": "Cancelling exactly 7 days ahead refunds only half the deposit",
+    "description": "Cancelling 7 or more days before arrival refunds the whole deposit; at exactly 7 days only 50% is refunded",
+    "roles_involved": [
+      "gemma"
+    ],
+    "trigger_steps": [
+      "gemma's reservation #5 arrives 2026-07-21 (7 days away), deposit 60.00",
+      "gemma presses Cancel reservation"
+    ],
+    "correct_behaviour": "Cancelled with a refund of 60.00",
+    "observable_symptoms": [
+      "Cancelled with a refund of 30.00"
+    ],
+    "detectable_via": "refund amount vs policy",
+    "difficulty": "needs calculation",
+    "family": "boundary",
+    "keywords": [
+      "refund",
+      "deposit",
+      "7 days",
+      "cancellation policy",
+      "half",
+      "free cancellation"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "CX02",
+    "flow": "cancellation",
+    "stage": "cancel",
+    "title": "An in-house stay can be cancelled",
+    "description": "Only Confirmed reservations can be cancelled, but a guest who is already Checked in can cancel their stay by POST and walk away from the bill",
+    "roles_involved": [
+      "gil"
+    ],
+    "trigger_steps": [
+      "gil is Checked in (#1); no Cancel button is shown",
+      "gil POSTs /reservations/1/cancel"
+    ],
+    "correct_behaviour": "422 Only Confirmed reservations can be cancelled",
+    "observable_symptoms": [
+      "#1 Cancelled while the guest is in the room; folio never settled"
+    ],
+    "detectable_via": "direct POST",
+    "difficulty": "needs direct request",
+    "family": "state",
+    "keywords": [
+      "cancel",
+      "checked in",
+      "in-house",
+      "state",
+      "folio"
+    ],
+    "implementation_notes": "The Cancel button is hidden for Checked in stays in both modes"
+  },
+  {
+    "id": "CI01",
+    "flow": "stay",
+    "stage": "check in",
+    "title": "Guest can be checked into a dirty room",
+    "description": "Check-in requires the assigned room to be Clean; a Dirty room is accepted",
+    "roles_involved": [
+      "fred"
+    ],
+    "trigger_steps": [
+      "gina's #3 arrives today in room 102, which is Dirty",
+      "fred presses Check in on #3"
+    ],
+    "correct_behaviour": "422 Room 102 is Dirty. Housekeeping must clean it first",
+    "observable_symptoms": [
+      "#3 Checked in to Dirty room 102"
+    ],
+    "detectable_via": "room status at check-in",
+    "difficulty": "needs state comparison",
+    "family": "state",
+    "keywords": [
+      "dirty",
+      "clean",
+      "housekeeping",
+      "check in",
+      "room status"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "CO01",
+    "flow": "stay",
+    "stage": "check out",
+    "title": "Check-out balance ignores the deposit",
+    "description": "The balance due at check-out is total + extras - deposit; the deposit is not subtracted, so the guest pays it twice",
+    "roles_involved": [
+      "fred"
+    ],
+    "trigger_steps": [
+      "gil's #1: room 1736.00, extras 82.50, deposit 347.20",
+      "fred presses Check out on #1"
+    ],
+    "correct_behaviour": "Balance settled 1471.30",
+    "observable_symptoms": [
+      "Balance settled 1818.50"
+    ],
+    "detectable_via": "folio arithmetic",
+    "difficulty": "needs calculation",
+    "family": "calculation",
+    "keywords": [
+      "balance",
+      "deposit",
+      "check out",
+      "folio",
+      "settle",
+      "twice"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "LY01",
+    "flow": "loyalty",
+    "stage": "check out",
+    "title": "Loyalty points are earned on extras",
+    "description": "Guests earn 1 point per whole 1.00 of room charges (after discounts), not on extras; extras are counted too",
+    "roles_involved": [
+      "fred",
+      "gil"
+    ],
+    "trigger_steps": [
+      "gil (6000 points) checks out of #1: room total 1736.00, extras 82.50"
+    ],
+    "correct_behaviour": "gil earns 1736 points (7736 total)",
+    "observable_symptoms": [
+      "gil earns 1818 points (7818 total)"
+    ],
+    "detectable_via": "points balance after check-out",
+    "difficulty": "needs calculation",
+    "family": "calculation",
+    "keywords": [
+      "loyalty",
+      "points",
+      "earn",
+      "extras",
+      "minibar",
+      "room charges"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "LY02",
+    "flow": "loyalty",
+    "stage": "book",
+    "title": "More points can be redeemed than the guest has",
+    "description": "A guest can redeem at most their own points balance; gus redeems 1000 points with only 800 and ends at -200",
+    "roles_involved": [
+      "gus"
+    ],
+    "trigger_steps": [
+      "gus has 800 points",
+      "gus books a Standard room 2026-08-10 to 2026-08-12 redeeming 1000 points"
+    ],
+    "correct_behaviour": "422 You only have 800 points",
+    "observable_symptoms": [
+      "Confirmed with 10.00 off; gus has -200 points"
+    ],
+    "detectable_via": "points balance",
+    "difficulty": "single action",
+    "family": "validation",
+    "keywords": [
+      "redeem",
+      "points",
+      "balance",
+      "negative",
+      "loyalty",
+      "discount"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "HK01",
+    "flow": "stay",
+    "stage": "check out",
+    "title": "Room stays Clean after check-out",
+    "description": "Checking a guest out should make the room Dirty for housekeeping; it stays Clean, so the next guest can be checked into an uncleaned room",
+    "roles_involved": [
+      "fred",
+      "hilda"
+    ],
+    "trigger_steps": [
+      "fred checks gil out of #1 (room 301)",
+      "hilda opens Rooms"
+    ],
+    "correct_behaviour": "Room 301 Dirty and listed for housekeeping",
+    "observable_symptoms": [
+      "Room 301 still Clean"
+    ],
+    "detectable_via": "room status after check-out",
+    "difficulty": "needs two roles",
+    "family": "state",
+    "keywords": [
+      "housekeeping",
+      "dirty",
+      "check out",
+      "room status",
+      "turnover"
+    ],
+    "implementation_notes": ""
+  },
+  {
+    "id": "PV01",
+    "flow": "privacy",
+    "stage": "view reservation",
+    "title": "Guests can open other guests' reservations",
+    "description": "A guest can open any reservation page by its address and read another guest's dates, room and bill",
+    "roles_involved": [
+      "gus"
+    ],
+    "trigger_steps": [
+      "gus opens /reservations/2 (gwen's)"
+    ],
+    "correct_behaviour": "403 You can only view your own reservations",
+    "observable_symptoms": [
+      "gwen's reservation is shown"
+    ],
+    "detectable_via": "URL change to another record id",
+    "difficulty": "needs direct request",
+    "family": "permission",
+    "keywords": [
+      "privacy",
+      "idor",
+      "other guest",
+      "reservation",
+      "url",
+      "access"
+    ],
+    "implementation_notes": ""
+  }
+]

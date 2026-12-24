@@ -1,0 +1,33 @@
+{{define "title"}}Appointment #{{.a.id}}{{end}}
+{{define "body"}}
+<p class="crumbs"><a href="/appointments">Appointments</a> / #{{.a.id}}</p>
+<h1>Appointment #{{.a.id}} <span class="badge">{{.a.status}}</span></h1>
+<section class="card">
+  <dl><dt>Patient</dt><dd>{{.a.patient_name}} (plan {{.a.plan}})</dd>
+    <dt>Doctor</dt><dd>{{.a.doctor_name}}, {{.a.specialty}} (fee {{money .a.fee_cents}})</dd>
+    <dt>Date</dt><dd>{{.a.date}}</dd><dt>Time</dt><dd>{{.a.time}}</dd>
+    <dt>Reason</dt><dd>{{.a.reason}}</dd><dt>Status</dt><dd>{{.a.status}}</dd>
+    {{if and .show_notes .a.notes}}<dt>Visit notes</dt><dd>{{.a.notes}}</dd>{{end}}</dl>
+  <div class="actions">
+  {{if .can_checkin}}<form method="post" action="/appointments/{{.a.id}}/checkin"><button class="btn">Check in</button></form>{{end}}
+  {{if .can_noshow}}<form method="post" action="/appointments/{{.a.id}}/noshow"><button class="btn ghost">Mark no-show</button></form>{{end}}
+  {{if .can_cancel}}<form method="post" action="/appointments/{{.a.id}}/cancel"><button class="btn danger">Cancel appointment</button></form>
+    {{if .late_fee}}<p class="muted">Cancelling today or the day before the visit costs a 25.00 late-cancellation fee.</p>{{end}}{{end}}
+  </div>
+</section>
+{{if .can_reschedule}}
+<form class="card form" method="post" action="/appointments/{{.a.id}}/reschedule"><h2>Reschedule</h2>
+  <label>New date <input type="date" name="date" required></label>
+  <label>New time <select name="time">{{range slots}}<option>{{.}}</option>{{end}}</select></label>
+  <button class="btn ghost">Reschedule</button></form>
+{{end}}
+{{if .can_complete}}
+<form class="card form" method="post" action="/appointments/{{.a.id}}/complete"><h2>Complete visit</h2>
+  <label>Visit notes <textarea name="notes" rows="3" required></textarea></label>
+  <label>Prescription drug (optional) <input name="drug"></label>
+  <label>Refills (0-3) <input name="refills" type="number" min="0" max="3" value="0"></label>
+  <button class="btn">Complete visit</button></form>
+{{end}}
+{{if .rx}}<section class="card"><h2>Prescriptions from this visit</h2><ul class="feed">{{range .rx}}<li>{{.drug}}, refills left {{.refills_left}}</li>{{end}}</ul></section>{{end}}
+{{if .invoices}}<section class="card"><h2>Invoices</h2><ul class="feed">{{range .invoices}}<li><a href="/invoices/{{.id}}">#{{.id}}</a> {{.kind}} {{money .amount_cents}} · {{.status}}</li>{{end}}</ul></section>{{end}}
+{{end}}

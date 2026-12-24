@@ -1,0 +1,7 @@
+<h1>Rooms</h1>
+<section class="card"><table><thead><tr><th>Room</th><th>Type</th><th>Sleeps</th><th>Rate per night</th><% if me["role"] != "guest" %><th>Housekeeping</th><th>Action</th><% end %></tr></thead><tbody>
+<% rooms.each do |m| %><tr><td><%= m["number"] %></td><td><%= m["type"] %></td><td><%= m["capacity"] %></td><td><%= money(m["rate_cents"]) %></td>
+  <% if me["role"] != "guest" %><td><span class="badge"><%= m["status"] %></span></td>
+  <td><% if m["status"] == "Dirty" && %w[housekeeping admin].include?(me["role"]) %><form method="post" action="/rooms/<%= m["id"] %>/clean"><button class="btn small">Mark room <%= m["number"] %> clean</button></form><% end %></td><% end %></tr><% end %>
+</tbody></table>
+<p class="muted">Friday and Saturday nights cost 20% more. Stays of 7 nights or more get 10% off the room total.</p></section>

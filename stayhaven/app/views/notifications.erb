@@ -1,0 +1,2 @@
+<h1>Notifications</h1><section class="card"><ul class="feed"><% rows.each do |n| %><li><%= n["created_on"] %>: <%= n["message"] %></li><% end %>
+<% if rows.empty? %><li class="muted">No notifications.</li><% end %></ul></section>

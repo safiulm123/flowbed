@@ -1,0 +1,23 @@
+<h1>Dashboard</h1>
+<% if me["role"] == "guest" %>
+  <p><a class="btn" href="/reservations/new">Book a stay</a> <a class="btn ghost" href="/availability">Check availability</a></p>
+  <section class="card"><h2>Your upcoming and current stays</h2><%== erb :_res_table, layout: false, locals: {rows: mine} %></section>
+<% elsif me["role"] == "housekeeping" %>
+  <section class="card"><h2>Rooms to clean (<%= dirty.size %>)</h2>
+  <table><thead><tr><th>Room</th><th>Type</th><th>Status</th><th>Action</th></tr></thead><tbody>
+  <% dirty.each do |m| %><tr><td><%= m["number"] %></td><td><%= m["type"] %></td><td><span class="badge"><%= m["status"] %></span></td>
+    <td><form method="post" action="/rooms/<%= m["id"] %>/clean"><input type="hidden" name="next" value="/"><button class="btn small">Mark room <%= m["number"] %> clean</button></form></td></tr><% end %>
+  <% if dirty.empty? %><tr><td colspan="4" class="muted">All rooms are clean.</td></tr><% end %></tbody></table></section>
+<% else %>
+  <p><a class="btn" href="/reservations/new">New reservation</a></p>
+  <p class="muted">Occupancy tonight: <%= occupied %> of <%= rooms %> rooms</p>
+  <section class="card"><h2>Arrivals today</h2>
+  <table><thead><tr><th>#</th><th>Guest</th><th>Room</th><th>Nights</th><th>Action</th></tr></thead><tbody>
+  <% arrivals.each do |r| %><tr><td><a href="/reservations/<%= r["id"] %>">#<%= r["id"] %></a></td><td><%= r["guest_name"] %></td><td><%= r["room_type"] %> <%= r["room_number"] %></td><td><%= r["nights"] %></td>
+    <td><a class="btn small" href="/reservations/<%= r["id"] %>">Open #<%= r["id"] %> to check in</a></td></tr><% end %>
+  <% if arrivals.empty? %><tr><td colspan="5" class="muted">No arrivals today.</td></tr><% end %></tbody></table></section>
+  <section class="card"><h2>In house</h2>
+  <table><thead><tr><th>#</th><th>Guest</th><th>Room</th><th>Departs</th></tr></thead><tbody>
+  <% inhouse.each do |r| %><tr><td><a href="/reservations/<%= r["id"] %>">#<%= r["id"] %></a></td><td><%= r["guest_name"] %></td><td><%= r["room_type"] %> <%= r["room_number"] %></td><td><%= r["check_out"] %></td></tr><% end %>
+  <% if inhouse.empty? %><tr><td colspan="4" class="muted">Nobody in house.</td></tr><% end %></tbody></table></section>
+<% end %>

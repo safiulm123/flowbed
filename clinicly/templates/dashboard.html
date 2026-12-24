@@ -1,0 +1,40 @@
+{{define "title"}}Dashboard{{end}}
+{{define "body"}}
+<h1>Dashboard</h1>
+{{if eq .me.Role "patient"}}
+  {{if .blocked}}<p class="flash err" role="alert">You have {{.no_shows}} no-shows. Online booking is blocked; please call the front desk.</p>{{end}}
+  <p><a class="btn" href="/appointments/new">Book an appointment</a></p>
+  <section class="card"><h2>Upcoming appointments</h2>
+  <table><thead><tr><th>#</th><th>Date</th><th>Time</th><th>Doctor</th><th>Reason</th><th>Status</th></tr></thead><tbody>
+  {{range .upcoming}}<tr><td><a href="/appointments/{{.id}}">#{{.id}}</a></td><td>{{.date}}</td><td>{{.time}}</td><td>{{.doctor_name}}</td><td>{{.reason}}</td><td><span class="badge">{{.status}}</span></td></tr>
+  {{else}}<tr><td colspan="6" class="muted">No upcoming appointments.</td></tr>{{end}}</tbody></table></section>
+  <section class="card"><h2>Open invoices</h2>
+  <table><thead><tr><th>Invoice</th><th>Kind</th><th>Amount</th><th>Paid</th></tr></thead><tbody>
+  {{range .open_invoices}}<tr><td><a href="/invoices/{{.id}}">#{{.id}}</a></td><td>{{.kind}}</td><td>{{money .amount_cents}}</td><td>{{money .paid_cents}}</td></tr>
+  {{else}}<tr><td colspan="4" class="muted">Nothing to pay.</td></tr>{{end}}</tbody></table></section>
+{{else if eq .me.Role "doctor"}}
+  <section class="card"><h2>Waiting room ({{len .waiting}})</h2>
+  <table><thead><tr><th>#</th><th>Date</th><th>Time</th><th>Patient</th><th>Reason</th></tr></thead><tbody>
+  {{range .waiting}}<tr><td><a href="/appointments/{{.id}}">#{{.id}}</a></td><td>{{.date}}</td><td>{{.time}}</td><td>{{.patient_name}}</td><td>{{.reason}}</td></tr>
+  {{else}}<tr><td colspan="5" class="muted">Nobody is waiting.</td></tr>{{end}}</tbody></table></section>
+  <section class="card"><h2>Today's appointments</h2>
+  <table><thead><tr><th>#</th><th>Time</th><th>Patient</th><th>Reason</th><th>Status</th></tr></thead><tbody>
+  {{range .todays}}<tr><td><a href="/appointments/{{.id}}">#{{.id}}</a></td><td>{{.time}}</td><td>{{.patient_name}}</td><td>{{.reason}}</td><td><span class="badge">{{.status}}</span></td></tr>
+  {{else}}<tr><td colspan="5" class="muted">No appointments today.</td></tr>{{end}}</tbody></table></section>
+  <section class="card"><h2>Refill requests to decide ({{len .refills}})</h2>
+  <ul class="feed">{{range .refills}}<li>{{.drug}} for {{.patient_name}} (requested {{.requested_on}}) · <a href="/prescriptions">Open prescriptions</a></li>{{else}}<li class="muted">None.</li>{{end}}</ul></section>
+{{else}}
+  <p><a class="btn" href="/appointments/new">Book for a patient</a> <a class="btn ghost" href="/schedule">Schedule</a></p>
+  <section class="card"><h2>Today's appointments</h2>
+  <table><thead><tr><th>#</th><th>Time</th><th>Patient</th><th>Doctor</th><th>Status</th><th>Action</th></tr></thead><tbody>
+  {{range .todays}}<tr><td><a href="/appointments/{{.id}}">#{{.id}}</a></td><td>{{.time}}</td><td>{{.patient_name}}</td><td>{{.doctor_name}}</td><td><span class="badge">{{.status}}</span></td>
+    <td>{{if eq .status "Booked"}}<form method="post" action="/appointments/{{.id}}/checkin"><input type="hidden" name="next" value="/"><button class="btn small">Check in {{.patient_name}}</button></form>{{end}}</td></tr>
+  {{else}}<tr><td colspan="6" class="muted">No appointments today.</td></tr>{{end}}</tbody></table></section>
+  <section class="card"><h2>Past appointments still Booked</h2>
+  <table><thead><tr><th>#</th><th>Date</th><th>Patient</th><th>Doctor</th><th>Action</th></tr></thead><tbody>
+  {{range .overdue}}<tr><td><a href="/appointments/{{.id}}">#{{.id}}</a></td><td>{{.date}} {{.time}}</td><td>{{.patient_name}}</td><td>{{.doctor_name}}</td>
+    <td><form method="post" action="/appointments/{{.id}}/noshow"><input type="hidden" name="next" value="/"><button class="btn small ghost">Mark no-show</button></form></td></tr>
+  {{else}}<tr><td colspan="5" class="muted">None.</td></tr>{{end}}</tbody></table></section>
+  <p class="muted">Open invoices outstanding: {{.open_total}}</p>
+{{end}}
+{{end}}

@@ -1,0 +1,7 @@
+{{define "title"}}Invoices{{end}}
+{{define "body"}}
+<h1>Invoices</h1>
+<section class="card"><table><thead><tr><th>Invoice</th><th>Patient</th><th>Kind</th><th>Amount</th><th>Paid</th><th>Outstanding</th><th>Status</th></tr></thead><tbody>
+{{range .rows}}<tr><td><a href="/invoices/{{.id}}">#{{.id}}</a></td><td>{{.patient_name}}</td><td>{{.kind}}</td><td>{{money .amount_cents}}</td><td>{{money .paid_cents}}</td><td>{{money .outstanding}}</td><td><span class="badge">{{.status}}</span></td></tr>
+{{else}}<tr><td colspan="7" class="muted">No invoices.</td></tr>{{end}}</tbody></table></section>
+{{end}}

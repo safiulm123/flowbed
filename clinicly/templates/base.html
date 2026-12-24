@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{block "title" .}}Clinicly{{end}} · Clinicly</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+{{if .me}}
+<header class="top">
+  <a class="brand" href="/">Clini<span>cly</span></a>
+  <nav aria-label="Main">
+    <a href="/">Dashboard</a>
+    <a href="/appointments">Appointments</a>
+    <a href="/schedule">Schedule</a>
+    {{if ne .me.Role "reception"}}<a href="/prescriptions">Prescriptions</a>{{end}}
+    {{if ne .me.Role "doctor"}}<a href="/invoices">Invoices</a>{{end}}
+    <a href="/notifications">Notifications <span class="pill">{{.notif_count}}</span></a>
+    {{if eq .me.Role "admin"}}<a href="/audit">Audit log</a>{{end}}
+  </nav>
+  <div class="who"><strong>{{.me.Name}}</strong> <span class="muted">{{.me.Role}} · today {{.today}}</span>
+    <form method="post" action="/logout"><button class="link">Sign out</button></form></div>
+</header>
+<main class="main">
+  {{range .flash}}<p class="flash" role="status">{{.}}</p>{{end}}
+  {{block "body" .}}{{end}}
+</main>
+{{else}}
+<main class="center">{{block "anon" .}}{{end}}</main>
+{{end}}
+</body>
+</html>

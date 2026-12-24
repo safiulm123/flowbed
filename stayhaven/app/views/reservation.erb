@@ -1,0 +1,30 @@
+<p class="crumbs"><a href="/reservations">Reservations</a> / #<%= r["id"] %></p>
+<h1>Reservation #<%= r["id"] %> <span class="badge"><%= r["status"] %></span></h1>
+<section class="card"><dl>
+  <dt>Guest</dt><dd><%= r["guest_name"] %></dd><dt>Room</dt><dd><%= r["room_type"] %> <%= r["room_number"] %><% if staff? %> (<%= r["room_status"] %>)<% end %></dd>
+  <dt>Check-in</dt><dd><%= r["check_in"] %></dd><dt>Check-out</dt><dd><%= r["check_out"] %></dd><dt>Guests</dt><dd><%= r["guests"] %></dd><dt>Status</dt><dd><%= r["status"] %></dd></dl>
+  <div class="actions">
+  <% if can_checkin %><form method="post" action="/reservations/<%= r["id"] %>/checkin"><button class="btn">Check in</button></form><% end %>
+  <% if dirty_arrival %><p class="flash err">Room <%= r["room_number"] %> is <%= r["room_status"] %>. Housekeeping must clean it before check-in.</p><% end %>
+  <% if in_house %><form method="post" action="/reservations/<%= r["id"] %>/checkout"><button class="btn">Check out and settle <%= money(balance) %></button></form><% end %>
+  <% if can_cancel %><form method="post" action="/reservations/<%= r["id"] %>/cancel"><button class="btn danger">Cancel reservation</button></form>
+    <p class="muted">Cancelling now refunds <%= money(refund_preview) %> of the <%= money(r["deposit_cents"]) %> deposit.</p><% end %>
+  </div>
+</section>
+<section class="card"><h2>Bill</h2>
+<table><thead><tr><th>Night</th><th>Rate</th></tr></thead><tbody>
+<% q[:nights].each do |n| %><tr><td><%= n[:date].strftime("%a %Y-%m-%d") %></td><td><%= money(n[:rate]) %></td></tr><% end %></tbody></table>
+<dl class="bill"><dt>Room total</dt><dd><%= money(r["room_total_cents"]) %></dd><dt>Long-stay discount</dt><dd><%= r["long_stay_cents"].positive? ? "-" + money(r["long_stay_cents"]) : "0.00" %></dd>
+  <dt>Points redeemed</dt><dd><%= r["points_redeemed"] %><% if r["points_redeemed"].positive? %> (-<%= money(r["points_redeemed"]) %>)<% end %></dd><dt>Total</dt><dd><strong><%= money(r["total_cents"]) %></strong></dd>
+  <dt>Deposit paid</dt><dd><%= money(r["deposit_cents"]) %></dd><dt>Extras</dt><dd><%= money(extras) %></dd>
+  <% if r["status"] == "Checked out" %><dt>Balance settled</dt><dd><%= money(r["balance_paid_cents"]) %></dd><dt>Points earned</dt><dd><%= r["points_earned"] %></dd>
+  <% elsif r["status"] == "Cancelled" %><dt>Deposit refunded</dt><dd><%= money(r["refund_cents"]) %></dd>
+  <% else %><dt>Balance due at check-out</dt><dd><%= money(balance) %></dd><% end %></dl>
+</section>
+<section class="card"><h2>Extras</h2>
+<ul class="feed"><% charges.each do |ch| %><li><%= ch["added_on"] %>: <%= ch["kind"] %> <%= money(ch["amount_cents"]) %> (<%= ch["name"] %>)</li><% end %>
+<% if charges.empty? %><li class="muted">No extras.</li><% end %></ul>
+<% if in_house %><form class="form inline-form" method="post" action="/reservations/<%= r["id"] %>/charges">
+  <label>Charge <select name="kind"><% kinds.each do |k| %><option><%= k %></option><% end %></select></label>
+  <label>Amount <input name="amount" inputmode="decimal" required></label><button class="btn ghost">Add charge</button></form><% end %>
+</section>
